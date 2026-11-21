@@ -1,0 +1,64 @@
+=== CH=16 dev
+hyser dev: accuracy %, mean over subjects 1-6 (125 s)
+  D2c  esn  91.3  lag_rf  78.0  lda_td  88.3  lda_tdar  88.2  readout_u  57.1  static  66.7  td_rf  86.8
+  W    esn  88.4  lag_rf  77.4  lda_td  86.7  lda_tdar  86.8  readout_u  58.2  static  66.4  td_rf  83.2
+  D2c  ESN - lag_rf: +13.31 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_td: +3.01 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_tdar: +3.11 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +34.21 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - static: +24.65 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - td_rf: +4.51 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lag_rf: +10.96 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_td: +1.71 pts, ESN better for 5/6, Wilcoxon p = 0.22
+  W    ESN - lda_tdar: +1.60 pts, ESN better for 5/6, Wilcoxon p = 0.22
+  W    ESN - readout_u: +30.15 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - static: +21.99 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - td_rf: +5.20 pts, ESN better for 6/6, Wilcoxon p = 0.031
+=== CH=16 test
+hyser test: accuracy %, mean over subjects 7-20 (287 s)
+  D2c  esn  87.7  lag_rf  74.0  lda_td  82.7  lda_tdar  82.5  readout_u  56.8  static  64.7  td_rf  81.2
+  W    esn  84.3  lag_rf  74.0  lda_td  83.1  lda_tdar  83.1  readout_u  57.8  static  64.9  td_rf  79.6
+  D2c  ESN - lag_rf: +13.68 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_td: +5.07 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_tdar: +5.21 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - readout_u: +30.88 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - static: +22.98 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - td_rf: +6.51 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lag_rf: +10.28 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lda_td: +1.18 pts, ESN better for 11/14, Wilcoxon p = 0.068
+  W    ESN - lda_tdar: +1.18 pts, ESN better for 11/14, Wilcoxon p = 0.091
+  W    ESN - readout_u: +26.48 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - static: +19.42 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - td_rf: +4.67 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+=== CH=8 dev
+hyser dev: accuracy %, mean over subjects 1-6 (111 s)
+  D2c  esn  87.9  lag_rf  69.9  lda_td  83.5  lda_tdar  83.4  readout_u  42.8  static  55.3  td_rf  80.8
+  W    esn  84.7  lag_rf  67.0  lda_td  79.1  lda_tdar  79.1  readout_u  42.8  static  55.2  td_rf  76.7
+  D2c  ESN - lag_rf: +18.00 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_td: +4.36 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_tdar: +4.55 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +45.08 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - static: +32.64 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - td_rf: +7.09 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lag_rf: +17.66 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_td: +5.61 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_tdar: +5.65 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - readout_u: +41.95 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - static: +29.49 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - td_rf: +8.04 pts, ESN better for 6/6, Wilcoxon p = 0.031
+=== CH=8 test
+hyser test: accuracy %, mean over subjects 7-20 (241 s)
+  D2c  esn  82.9  lag_rf  65.3  lda_td  76.3  lda_tdar  76.3  readout_u  43.9  static  54.4  td_rf  75.5
+  W    esn  79.6  lag_rf  64.1  lda_td  77.3  lda_tdar  75.0  readout_u  42.1  static  54.6  td_rf  73.6
+  D2c  ESN - lag_rf: +17.57 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_td: +6.60 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_tdar: +6.55 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - readout_u: +39.03 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - static: +28.53 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - td_rf: +7.40 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lag_rf: +15.43 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lda_td: +2.23 pts, ESN better for 12/14, Wilcoxon p = 0.035
+  W    ESN - lda_tdar: +4.61 pts, ESN better for 13/14, Wilcoxon p = 0.00024
+  W    ESN - readout_u: +37.44 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - static: +24.96 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - td_rf: +5.99 pts, ESN better for 13/14, Wilcoxon p = 0.00037

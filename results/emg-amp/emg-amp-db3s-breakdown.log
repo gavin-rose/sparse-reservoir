@@ -1,0 +1,17 @@
+reproduction check (overall accuracy vs the test run):
+  esn       max |diff| = 0.000 pp
+  lda_td    max |diff| = 0.000 pp
+  lda_tdar  max |diff| = 0.000 pp
+
+db3s: test repetitions, 11 subjects (mean %; rest is 40% of decisions)
+metric                                        esn     lda_td   lda_tdar   ESN vs LDA-TD
+overall accuracy                             59.8       43.1       45.5   +16.7 pp, ESN better 11/11, p=0.00098
+accuracy on movements only                   38.7       35.4       39.8   +3.4 pp, ESN better 7/11, p=0.28
+balanced accuracy (mean per-class)           41.8       37.1       41.0   +4.7 pp, ESN better 8/11, p=0.12
+rest decoded as a movement (lower better)        5.9       50.7       51.4   -44.9 pp, ESN better 11/11, p=0.00098
+movement decoded as rest (lower better)       44.0       11.8        9.9   +32.2 pp, ESN better 0/11, p=0.00098
+movement decoded as another movement         17.3       52.8       50.3   -35.5 pp, ESN better 11/11, p=0.00098
+
+per class (mean recall over subjects): ESN better on 28 of 40 movements; rest 94.1 vs 49.3
+  largest ESN gains: [(11, 17.9), (16, 15.4), (39, 13.7), (17, 10.3), (29, 10.2)]
+  largest ESN losses: [(32, -8.5), (14, -7.8), (26, -7.5), (30, -6.9), (33, -6.7)]

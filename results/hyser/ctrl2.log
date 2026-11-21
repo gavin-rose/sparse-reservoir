@@ -1,0 +1,56 @@
+=== CH=16 dev
+hyser dev: accuracy %, mean over subjects 1-6 (72 s)
+  D2c  esn  91.3  lda_td  88.3  lda_tdar  88.2  readout_u  57.1  tdlag  85.7  tdlag_rf  86.5
+  W    esn  88.4  lda_td  86.7  lda_tdar  86.8  readout_u  58.2  tdlag  83.4  tdlag_rf  83.2
+  D2c  ESN - lda_td: +3.01 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_tdar: +3.11 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +34.21 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - tdlag: +5.59 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - tdlag_rf: +4.75 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_td: +1.71 pts, ESN better for 5/6, Wilcoxon p = 0.22
+  W    ESN - lda_tdar: +1.60 pts, ESN better for 5/6, Wilcoxon p = 0.22
+  W    ESN - readout_u: +30.15 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - tdlag: +4.97 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - tdlag_rf: +5.19 pts, ESN better for 6/6, Wilcoxon p = 0.031
+=== CH=16 test
+hyser test: accuracy %, mean over subjects 7-20 (167 s)
+  D2c  esn  87.7  lda_td  82.7  lda_tdar  82.5  readout_u  56.8  tdlag  80.9  tdlag_rf  80.8
+  W    esn  84.3  lda_td  83.1  lda_tdar  83.1  readout_u  57.8  tdlag  80.9  tdlag_rf  79.6
+  D2c  ESN - lda_td: +5.07 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_tdar: +5.21 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - readout_u: +30.88 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - tdlag: +6.79 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - tdlag_rf: +6.96 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lda_td: +1.18 pts, ESN better for 11/14, Wilcoxon p = 0.068
+  W    ESN - lda_tdar: +1.18 pts, ESN better for 11/14, Wilcoxon p = 0.091
+  W    ESN - readout_u: +26.48 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - tdlag: +3.41 pts, ESN better for 12/14, Wilcoxon p = 0.0012
+  W    ESN - tdlag_rf: +4.66 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+=== CH=8 dev
+hyser dev: accuracy %, mean over subjects 1-6 (62 s)
+  D2c  esn  87.9  lda_td  83.5  lda_tdar  83.4  readout_u  42.8  tdlag  76.1  tdlag_rf  81.0
+  W    esn  84.7  lda_td  79.1  lda_tdar  79.1  readout_u  42.8  tdlag  72.7  tdlag_rf  76.7
+  D2c  ESN - lda_td: +4.36 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_tdar: +4.55 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +45.08 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - tdlag: +11.79 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - tdlag_rf: +6.88 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_td: +5.61 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_tdar: +5.65 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - readout_u: +41.95 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - tdlag: +12.01 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - tdlag_rf: +8.02 pts, ESN better for 6/6, Wilcoxon p = 0.031
+=== CH=8 test
+hyser test: accuracy %, mean over subjects 7-20 (140 s)
+  D2c  esn  82.9  lda_td  76.3  lda_tdar  76.3  readout_u  43.9  tdlag  72.8  tdlag_rf  75.3
+  W    esn  79.6  lda_td  77.3  lda_tdar  75.0  readout_u  42.1  tdlag  72.1  tdlag_rf  73.7
+  D2c  ESN - lda_td: +6.60 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_tdar: +6.55 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - readout_u: +39.03 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - tdlag: +10.08 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - tdlag_rf: +7.56 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lda_td: +2.23 pts, ESN better for 12/14, Wilcoxon p = 0.035
+  W    ESN - lda_tdar: +4.61 pts, ESN better for 13/14, Wilcoxon p = 0.00024
+  W    ESN - readout_u: +37.44 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - tdlag: +7.52 pts, ESN better for 12/14, Wilcoxon p = 0.0017
+  W    ESN - tdlag_rf: +5.86 pts, ESN better for 13/14, Wilcoxon p = 0.00037

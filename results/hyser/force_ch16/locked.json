@@ -1,0 +1,121 @@
+{
+ "D2c|env": [
+  [
+   false,
+   "calib"
+  ],
+  1e-05,
+  [
+   "calib"
+  ],
+  250
+ ],
+ "D2c|wiener": [
+  [
+   false,
+   5,
+   "calib"
+  ],
+  1e-05,
+  [
+   "calib"
+  ],
+  0
+ ],
+ "D2c|esn": [
+  "day1",
+  0.01,
+  [
+   "pool",
+   10
+  ],
+  0
+ ],
+ "D2c|readout_u": [
+  "calib",
+  1e-05,
+  [
+   "calib"
+  ],
+  250
+ ],
+ "D2n|env": [
+  [
+   false,
+   "day1"
+  ],
+  0.001,
+  [
+   "none"
+  ],
+  250
+ ],
+ "D2n|wiener": [
+  [
+   false,
+   5,
+   "day1"
+  ],
+  0.01,
+  [
+   "none"
+  ],
+  0
+ ],
+ "D2n|esn": [
+  "day1",
+  0.01,
+  [
+   "none"
+  ],
+  0
+ ],
+ "D2n|readout_u": [
+  "day1",
+  1e-05,
+  [
+   "none"
+  ],
+  250
+ ],
+ "W|env": [
+  [
+   false,
+   "day1"
+  ],
+  1e-05,
+  [
+   "none"
+  ],
+  250
+ ],
+ "W|wiener": [
+  [
+   false,
+   5,
+   "day1"
+  ],
+  1e-05,
+  [
+   "none"
+  ],
+  0
+ ],
+ "W|esn": [
+  "day1",
+  0.001,
+  [
+   "none"
+  ],
+  0
+ ],
+ "W|readout_u": [
+  "day1",
+  1e-05,
+  [
+   "none"
+  ],
+  250
+ ],
+ "comparator": "wiener"
+}

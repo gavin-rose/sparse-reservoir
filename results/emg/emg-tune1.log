@@ -1,0 +1,18 @@
+LDA done 32s
+ESN done 308s
+top ESN configs (tuning S2):
+   69.0%  {"N": 1000, "inp": 1.0, "leak": 0.3, "leak_min": 0.01, "sr": 0.5}  (0.1, ('calib',), 5)
+   68.9%  {"N": 1000, "inp": 1.0, "leak": 0.1, "leak_min": 0.0033333333333333335, "sr": 0.5}  (0.1, ('calib',), 1)
+   68.4%  {"N": 1000, "inp": 1.0, "leak": 0.3, "leak_min": 0.01, "sr": 0.9}  (0.1, ('calib',), 5)
+   68.3%  {"N": 300, "inp": 1.0, "leak": 0.1, "leak_min": 0.0033333333333333335, "sr": 0.5}  (0.1, ('calib',), 5)
+   68.3%  {"N": 1000, "inp": 1.0, "leak": 0.1, "leak_min": 0.0033333333333333335, "sr": 0.9}  (0.1, ('calib',), 1)
+   68.2%  {"N": 300, "inp": 1.0, "leak": 0.3, "leak_min": 0.01, "sr": 0.5}  (0.01, ('calib',), 5)
+   68.0%  {"N": 1000, "inp": 1.0, "leak": 1.0, "leak_min": 0.03333333333333333, "sr": 0.5}  (0.01, ('calib',), 5)
+   67.7%  {"N": 1000, "inp": 0.3, "leak": 0.3, "leak_min": 0.01, "sr": 0.5}  (0.1, ('calib',), 5)
+
+tune subjects 1-10  (accuracy %, mean over subjects; active-only in brackets)
+model            S0 within     S1 no recal        S2 recal   S2 day2   S2 day3
+lda_td        74.3 (72.8)    62.4 (60.9)    75.8 (74.7)      76.9      74.6
+lda_tdar      73.8 (72.4)    62.3 (60.8)    71.2 (69.9)      73.0      69.4
+esn           75.6 (74.4)    57.5 (55.6)    69.0 (67.8)      67.8      70.2
+choices: {"lda_td": {"c": 0.5, "gamma": 0.01, "recal": ["pool", 10], "K": 5}, "lda_tdar": {"c": 0.5, "gamma": 0.01, "recal": ["pool", 3], "K": 5}, "esn": {"cfg": {"N": 1000, "inp": 1.0, "leak": 0.3, "leak_min": 0.01, "sr": 0.5}, "ridge": 0.1, "recal": ["calib"], "K": 5}}

@@ -1,0 +1,12 @@
+LDA done 87s
+ESN done 462s
+
+test subjects 11-43, continuous streams (accuracy %, mean over subjects; active-only in brackets)
+model            S0 within     S1 no recal        S2 recal   S2 day2   S2 day3
+lda_td         82.2 (81.6)     61.7 (60.6)     78.3 (77.8)      78.8      77.8
+lda_tdar       82.1 (81.4)     61.9 (60.7)     78.3 (77.8)      78.8      77.8
+readout_u      55.3 (52.8)     44.3 (41.7)     53.5 (51.2)      54.0      53.1
+esn                      —               —     81.3 (80.9)      81.3      81.2
+choices: {"lda_td": {"c": 0.5, "gamma": [0.001, "calib"], "recal": ["pool", 3], "K": 5}, "lda_tdar": {"c": 0.5, "gamma": [0.001, "calib"], "recal": ["pool", 3], "K": 5}, "readout_u": {"cfg": {"N": 0, "leak": 0, "leak_min": 0, "inp": 0, "sr": 0}, "variant": ["mavwl", "day1"], "ridge": 0.001, "recal": ["pool", 10], "K": 5}, "esn": {"cfg": {"N": 1000, "leak": 0.3, "leak_min": 0.01, "inp": 1.0, "sr": 0.5}, "variant": ["mavwl", "calib"], "ridge": 0.01, "recal": ["pool", 3], "K": 1}}
+ESN - lda_td: +2.93 pp, ESN better for 25/33, Wilcoxon p = 6.8e-05
+ESN - lda_tdar: +2.98 pp, ESN better for 25/33, Wilcoxon p = 2.5e-05

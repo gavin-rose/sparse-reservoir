@@ -1,0 +1,10 @@
+tmr test: 6 subjects in 87s
+
+tmr test (accuracy %, mean over 6 subjects)
+  T0: esn  87.1  lda_td  82.0  lda_tdar  82.6  readout_u  61.8
+  T2: esn  71.3  lda_td  70.1  lda_tdar  71.1  readout_u  56.0
+  ESN - lda_td (T2): +1.20 pp, ESN better for 4/6, Wilcoxon p = 0.84
+  ESN - lda_tdar (T2): +0.19 pp, ESN better for 3/6, Wilcoxon p = 0.84
+  ESN - readout_u (T2): +15.32 pp, ESN better for 6/6, Wilcoxon p = 0.031
+  per subject ESN: [77.2, 58.6, 65.1, 75.7, 74.9, 76.4]
+choice: {"T0|esn": ["day1", 0.01, ["none"], 1], "T0|lda_td": [1.0, [0.003, "day1"], ["none"], 5], "T0|lda_tdar": [1.0, [0.001, "day1"], ["none"], 5], "T0|readout_u": ["day1", 0.01, ["none"], 5], "T2|esn": ["day1", 0.1, ["pool", 10], 1], "T2|lda_td": [1.0, [0.003, "calib"], ["adapt", 0.9], 5], "T2|lda_tdar": [1.0, [0.01, "calib"], ["pool", 30], 5], "T2|readout_u": ["day1", 0.01, ["calib"], 5]}

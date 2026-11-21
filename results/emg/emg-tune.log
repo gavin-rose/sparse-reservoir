@@ -1,0 +1,19 @@
+LDA done 42s
+ESN done 273s
+top ESN configs (tuning S2):
+   81.4%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 0.1, "leak_min": 0.0033333333333333335, "norm": "calib", "sr": 0.5}  (0.01, ('pool', 3), 1)
+   81.2%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "calib", "sr": 0.5}  (0.01, ('pool', 3), 5)
+   81.1%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.1, "leak_min": 0.0033333333333333335, "norm": "calib", "sr": 0.5}  (0.01, ('pool', 3), 1)
+   81.0%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.1, "leak_min": 0.0033333333333333335, "norm": "day1", "sr": 0.5}  (0.1, ('pool', 3), 1)
+   80.9%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 0.1, "leak_min": 0.0033333333333333335, "norm": "day1", "sr": 0.5}  (0.01, ('pool', 3), 1)
+   80.8%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "day1", "sr": 0.5}  (0.01, ('pool', 3), 5)
+   80.7%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "calib", "sr": 0.5}  (0.01, ('pool', 3), 5)
+   80.4%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "day1", "sr": 0.5}  (0.01, ('pool', 3), 5)
+
+tune subjects 1-10  (accuracy %, mean over subjects; active-only in brackets)
+model            S0 within     S1 no recal        S2 recal   S2 day2   S2 day3
+lda_td        75.6 (74.2)    62.0 (60.4)    77.2 (76.3)      78.9      75.5
+lda_tdar      75.4 (74.0)    62.2 (60.6)    77.2 (76.3)      78.8      75.5
+readout_u     48.7 (45.5)    45.9 (43.3)    52.5 (49.9)      53.3      51.8
+esn           82.0 (81.8)    63.8 (62.9)    81.4 (81.1)      83.1      79.8
+choices: {"lda_td": {"c": 0.5, "gamma": [0.001, "calib"], "recal": ["pool", 3], "K": 5}, "lda_tdar": {"c": 0.5, "gamma": [0.001, "calib"], "recal": ["pool", 3], "K": 5}, "esn": {"cfg": {"N": 1000, "leak": 0.1, "leak_min": 0.0033333333333333335, "inp": 1.0, "sr": 0.5}, "variant": ["mavwl", "calib"], "ridge": 0.01, "recal": ["pool", 3], "K": 1}, "readout_u": {"cfg": {"N": 0, "leak": 0, "leak_min": 0, "inp": 0, "sr": 0}, "variant": ["mavwl", "day1"], "ridge": 0.001, "recal": ["pool", 10], "K": 5}}

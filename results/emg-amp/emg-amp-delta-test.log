@@ -1,0 +1,16 @@
+delta test: 7 subjects in 180s
+
+delta test (accuracy %, mean over 7 subjects)
+  D: esn  95.4  irfrlsc  93.8  irlsc  91.1  lda_td  95.5  lda_tdar  94.4  readout_u  93.0
+  D2: esn  93.9  irfrlsc  92.0  irlsc  89.5  lda_td  93.8  lda_tdar  92.4  readout_u  89.7
+  D3: esn  95.4  irfrlsc  93.1  irlsc  90.3  lda_td  95.4  lda_tdar  94.1  readout_u  91.2
+  D4: esn  96.3  irfrlsc  93.7  irlsc  89.9  lda_td  95.6  lda_tdar  94.3  readout_u  95.0
+  D5: esn  96.5  irfrlsc  95.3  irlsc  92.9  lda_td  96.7  lda_tdar  95.7  readout_u  94.6
+  D6: esn  94.9  irfrlsc  94.6  irlsc  92.9  lda_td  96.1  lda_tdar  95.3  readout_u  94.6
+  ESN - irfrlsc (D): +1.64 pp, ESN better for 6/7, Wilcoxon p = 0.078
+  ESN - irlsc (D): +4.29 pp, ESN better for 6/7, Wilcoxon p = 0.031
+  ESN - lda_td (D): -0.13 pp, ESN better for 4/7, Wilcoxon p = 0.94
+  ESN - lda_tdar (D): +1.03 pp, ESN better for 4/7, Wilcoxon p = 0.38
+  ESN - readout_u (D): +2.39 pp, ESN better for 7/7, Wilcoxon p = 0.016
+  per subject ESN: [95.1, 98.0, 98.3, 97.8, 92.2, 98.5, 88.0]
+choice: {"D|esn": ["calib", 0.1, ["pool", 1], 1], "D|irfrlsc": [0.05, 0.001, ["pool", 1], 1], "D|irlsc": [0, 0.001, ["pool", 1], 1], "D|lda_td": [0.25, [0.01, "day1"], ["adapt", 0.9], 1], "D|lda_tdar": [0.25, [0.01, "calib"], ["adapt", 0.9], 3], "D|readout_u": ["day1", 0.001, ["pool", 3], 3]}

@@ -1,0 +1,5 @@
+delta tune: 7 subjects in 111s
+
+delta tune (accuracy %, mean over 7 subjects)
+  D: esn  93.9  irfrlsc  92.0  irlsc  89.5  lda_td  93.8  lda_tdar  92.4  readout_u  89.7
+choice: {"D|esn": ["calib", 0.1, ["pool", 1], 1], "D|irfrlsc": [0.05, 0.001, ["pool", 1], 1], "D|irlsc": [0, 0.001, ["pool", 1], 1], "D|lda_td": [0.25, [0.01, "day1"], ["adapt", 0.9], 1], "D|lda_tdar": [0.25, [0.01, "calib"], ["adapt", 0.9], 3], "D|readout_u": ["day1", 0.001, ["pool", 3], 3]}

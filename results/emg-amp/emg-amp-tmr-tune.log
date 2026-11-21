@@ -1,0 +1,6 @@
+tmr tune: 6 subjects in 94s
+
+tmr tune (accuracy %, mean over 6 subjects)
+  T0: esn  87.2  lda_td  81.5  lda_tdar  82.1  readout_u  62.4
+  T2: esn  84.1  lda_td  83.4  lda_tdar  83.8  readout_u  66.4
+choice: {"T0|esn": ["day1", 0.01, ["none"], 1], "T0|lda_td": [1.0, [0.003, "day1"], ["none"], 5], "T0|lda_tdar": [1.0, [0.001, "day1"], ["none"], 5], "T0|readout_u": ["day1", 0.01, ["none"], 5], "T2|esn": ["day1", 0.1, ["pool", 10], 1], "T2|lda_td": [1.0, [0.003, "calib"], ["adapt", 0.9], 5], "T2|lda_tdar": [1.0, [0.01, "calib"], ["pool", 30], 5], "T2|readout_u": ["day1", 0.01, ["calib"], 5]}

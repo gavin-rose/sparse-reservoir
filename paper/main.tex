@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{needspace}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{When does reservoir computing help myoelectric control?\\
+\large Gains concentrate in sparse-electrode, cross-day gesture decoding}
+\author{Gavin Rose\\ Independent researcher\\ \href{mailto:gavin.rose@debugr.net}{\texttt{gavin.rose@debugr.net}}}
+\date{\todo{date of posting}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pattern-recognition prostheses still rely on linear discriminant analysis (LDA) over windowed time-domain
+features, and users recalibrate briefly whenever the socket is donned. This study asks when a fixed random recurrent
+network (an echo state network, ESN) with a closed-form ridge readout and pooled recalibration improves on
+this standard, using one locked reservoir structure across five public datasets and protocols fixed before
+test data were scored. On GRABMyo (33 test subjects, 16 electrodes, 17 classes), the recalibrated reservoir
+was more accurate across days than LDA (81.3\% vs 78.3\%; better for 25/33; $p = 7\times10^{-5}$). On two
+amputee datasets and one dense-array dataset the picture was mixed: large gains at a matched clinical
+operating point on Ninapro DB3, a tie across reinnervation surgery, and a tie near ceiling with 64 dense
+electrodes. On Hyser (34 gestures, two days), the gain grew as electrodes were removed: $+1.5$ points with 64
+electrodes but $+4.5$ to $+6.6$ points with 8--16 electrodes, across six electrode layouts, with the reservoir
+better for 13--14 of 14 test subjects in every sparse layout. Five control models (random nonlinear features on
+the LDA features, on lagged LDA features, or on lagged raw inputs, and the reservoir without recurrence) all
+fell 6--18 points short, indicating that the gain depends on the reservoir's dynamics rather than on added
+capacity or history. For continuous finger-force regression, the reservoir also beat standard decoders, but
+most of that gain was reproduced by random features on a lagged-envelope (Wiener) input. Every
+protocol change, failed condition and limitation is reported. Reservoirs are most useful exactly where
+prostheses operate: few electrodes and a new day.
+\end{abstract}
+
+\section{Introduction}
+
+Myoelectric pattern recognition has used the same core recipe for three decades: time-domain (TD) features
+such as mean absolute value, waveform length, zero crossings and slope-sign changes computed over windows of
+roughly 150--250\,ms, classified by LDA \citep{hudgins1993,englehart2003,scheme2011}. LDA is fast, needs little
+data, and recalibrates in closed form, which matters because electrode shift, skin conditions and fatigue
+change the signals every time a prosthesis is donned. Clinical systems therefore ask users to recalibrate
+briefly, typically for a minute or two.
+
+Echo state networks \citep{jaeger2001,lukosevicius2012} share LDA's practical virtues. The recurrent network is
+fixed and random; only a linear readout is trained, by ridge regression in closed form, so recalibration is a
+single linear solve. Unlike a window classifier, the reservoir is a continuously running dynamical system whose
+state mixes the recent input history over many timescales. ESNs have been applied to EMG before, including for
+grasp-intent decoding with performance comparable to LDA and SVM \citep{batzianoulis2018}, and in physical and
+neuromorphic reservoirs for gesture recognition \citep{ding2026,garg2021}. Recalibration that combines prior
+training with new data has also been studied for LDA-type decoders \citep{vidovic2016,thomson2024}.
+
+What has been missing is a clear account of \emph{when} a reservoir beats the clinical standard, under
+conditions resembling daily use (a new day, brief recalibration, continuous decoding) and with fair,
+equally tuned baselines. This study addresses it with one locked reservoir structure, pooled closed-form
+recalibration, and protocols fixed before test subjects were scored, across five public EMG datasets. The main
+findings are:
+
+\begin{enumerate}
+  \item The reservoir's advantage over LDA is concentrated in cross-day decoding with \emph{sparse} electrodes
+  (8--16), and shrinks to a tie with dense arrays (64 electrodes), within a single dataset where only the
+  electrode count changes.
+  \item The gain survives five control models that add nonlinear capacity and explicit history to LDA's features
+  or to the reservoir's own inputs, so it depends on the reservoir's recurrent dynamics.
+  \item For continuous force regression, most of the gain over standard decoders can be reproduced by random
+  nonlinear features on a lagged-envelope input; the reservoir-specific part is small.
+\end{enumerate}
+
+\section{Methods}
+
+\subsection{Datasets}
+
+Table~\ref{tab:data} summarises the five datasets. All are public; DB3 and TMR data are used under their
+providers' terms, and only derived results are reported.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Datasets. ``Days'' is the number of separate recording sessions per person.}
+\label{tab:data}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Dataset & People & Electrodes & Classes & Days & Rate & Notes \\
+\midrule
+GRABMyo \citep{pradhan2022} & 43 & 16 (forearm) & 17 & 3 & 2048\,Hz & 7 trials $\times$ 5\,s per class \\
+Ninapro DB3 \citep{atzori2014} & 11 amputees & 12 & 41 & 1 & 2000\,Hz & natural transitions \\
+TMR \citep{simon2023,kuiken_tmr_data} & 6 amputees & 32 bipolar & 25 & 2 (pre/post surgery) & 1000\,Hz & 8 reps $\times$ 2\,s \\
+DELTA \citep{didomenico2024,delta_data} & 7 & 64 (dry) & 7 & 6 & 2000\,Hz & 10 reps $\times$ 2\,s, cumulative \\
+Hyser PR \citep{jiang2021} & 20 & 256 HD (subsampled) & 34 & 2 & 2048\,Hz & 2 reps $\times$ 4\,s hold \\
+Hyser 1DOF \citep{jiang2021} & 20 & 256 HD (subsampled) & force & 2 & 2048\,Hz & 5 fingers $\times$ 3 $\times$ 25\,s \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+For Hyser, regular subsets were kept of each of the four $8\times8$ arrays: 64 electrodes (rows and columns 1, 3,
+5, 7), 32 (rows 2, 6 $\times$ columns 1, 3, 5, 7), 16 (rows and columns 2, 6) and 8 (row 4 $\times$ columns 2,
+6). Four further sparse layouts, sharing no electrode with the layout of the same count, were fixed before
+the confirmation run: 16a (rows and columns 4, 8), 16b (rows 1, 5 $\times$ columns 3, 7), 8a (row 7
+$\times$ columns 3, 7) and 8b (row 2 $\times$ columns 4, 8).
+
+\subsection{Signal processing and continuous evaluation}
+
+All models share the same causal preprocessing: a 4th-order Butterworth band-pass (20--450\,Hz) and a mains
+notch, both applied forward only. Decisions are made every 50\,ms using only past data. Repetitions are joined
+into one continuous stream per session in a fixed random order, with no state reset, so that every model faces
+abrupt gesture changes (DB3 is used as recorded, including its natural transitions, and was additionally
+checked with shuffled segments). The first 200\,ms after each trial onset are not scored for any model.
+Majority voting over the last $K \in \{1,3,5\}$ decisions is a tuned option for every model.
+
+\subsection{Models}
+
+\paragraph{LDA baselines.} LDA-TD uses the four Hudgins TD features per channel over a 200\,ms window
+\citep{hudgins1993}; LDA-TDAR adds 4th-order autoregressive coefficients \citep{englehart2003}. The covariance
+is shrunk towards a scaled identity \citep{friedman1989}, with the shrinkage and the zero-crossing threshold
+tuned.
+
+\paragraph{Reservoir.} Each channel contributes two inputs per 10\,ms frame: the log mean absolute value and
+the log waveform length. These drive a leaky ESN \citep{jaeger2001} with $N = 1000$ tanh units,
+\begin{equation}
+  \mathbf{x}_t = (1-\mathbf{a}) \odot \mathbf{x}_{t-1} + \mathbf{a} \odot \tanh\!\left(W \mathbf{x}_{t-1} + W_\mathrm{in} \mathbf{u}_t + \mathbf{b}\right),
+\end{equation}
+where $W$ is 10\% dense with spectral radius 0.5, and per-unit leak rates $\mathbf{a}$ are log-uniform between
+0.01 and 0.3, giving time constants from about 30\,ms to 1\,s. Input weights are uniform with scale
+$\sqrt{32/n_\mathrm{in}}$, so each unit receives the same drive regardless of channel count. This structure was
+chosen once, on the GRABMyo tuning subjects, and \emph{locked} for every other dataset (DELTA and TMR follow-ups
+that retuned it are labelled as such). A ridge readout maps $[1, \mathbf{u}_t, \mathbf{x}_t]$ to one-hot
+classes; the decision is the argmax.
+
+\paragraph{Recalibration.} Each family has an equivalent menu, tuned on tuning data only. For the reservoir,
+pooled recalibration solves
+\begin{equation}
+  W_\mathrm{out} = \left(G_\mathrm{train} + w\, G_\mathrm{cal} + \lambda I\right)^{-1}\left(B_\mathrm{train} + w\, B_\mathrm{cal}\right),
+\end{equation}
+where $G = Z^\top Z$ and $B = Z^\top Y$ are readout statistics and $w$ is set so that the calibration data count
+$\alpha$ times as much as the same number of training repetitions. Alternatives are a refit on the calibration
+data alone, a bias correction, and a refit shrunk towards the trained readout. LDA has the matching options: the
+calibration data alone, pooled statistics at weight $\alpha$, or adapted means and covariance. Both families may
+also z-score their inputs using the calibration data (per-day rescaling).
+
+\paragraph{Rest gating (DB3 only).} On DB3, rest is 40\% of decisions, and argmax decoding left the models at very
+different trade-offs between false movements at rest and missed movements. The models were therefore compared at matched
+operating points using the same rule for every model. For each decision, the rest margin $m_t = s_{\mathrm{rest},t}
+- \max_{c \ne \mathrm{rest}} s_{c,t}$ is the rest score minus the best movement score (LDA discriminant scores or
+ridge outputs). The model outputs rest if $m_t > \theta$ and otherwise the best movement. The threshold $\theta$ is
+the $q$-th percentile of the model's own margins on its training decisions, with $q \in \{1, \dots, 99\}$. For each
+subject and model, $q$ was chosen on the validation repetition: the highest movement accuracy among thresholds
+keeping rest false-activation at or below 10\%. It was then applied unchanged after retraining. Every other setting
+stayed at its locked value.
+
+\subsection{Protocol}
+
+For each study, the data, scenarios, metric and win condition were written in a working log
+before the corresponding test run. The log is released with the code, but it was not registered externally,
+so its timing cannot be independently verified. Subjects are
+split into tuning and test sets (GRABMyo: 10 and 33; Hyser: 6 and 14); every setting of every model is chosen
+on tuning subjects, and test subjects are scored once with locked settings. Where datasets are too small for a
+subject split (DB3, TMR, DELTA), tuning uses held-out repetitions or days. Comparisons use the two-sided
+Wilcoxon signed-rank test across subjects \citep{wilcoxon1945}; the smallest attainable $p$ with 14 subjects is
+$1.2\times10^{-4}$. Changes made after data were seen are listed in Section~\ref{sec:disclosure}.
+
+\paragraph{What ``cross-day'' means.} A cross-day test uses a session recorded on a different day, with the
+electrodes removed and re-applied in between, so electrode position, skin condition and muscle state all change.
+Every new day starts from the same base model trained on day 1: that day's brief calibration is pooled with the
+day-1 training data, and nothing from earlier recalibrations is carried forward. The results therefore measure how
+well a short recalibration adapts a fixed model to a new donning. They do not measure learning that accumulates
+over days. The one exception is DELTA, which was evaluated with the cumulative daily updates of its original
+protocol \citep{didomenico2024}.
+
+\paragraph{Hyser scenarios.} D2c (primary): train on day 1 (both repetitions), recalibrate on day-2 repetition 1
+(34 trials, about 2.3\,min), test on day-2 repetition 2. D2n: the same without recalibration. W: day 1 only,
+repetition 1 $\to$ 2. The bar for a win was a mean gain of at least 3 points over the stronger LDA family (chosen
+on tuning subjects), the reservoir better for at least 10 of 14 test subjects, and $p < 0.05$.
+
+\paragraph{Control models.} To separate the reservoir's dynamics from capacity and history, five
+controls were built, each with the same ridge readout, recalibration menu and 1000 random tanh units generated with the
+reservoir's input-scaling rule \citep{rahimi2007}: (i) the reservoir without recurrence or leak (current frame
+only); (ii) the reservoir's frame inputs at 9 lags over 0--400\,ms plus random features; (iii) LDA's TD features
+plus random features; (iv) TD features at 5 lags over 0--400\,ms with a linear readout; and (v) the same plus
+random features. The reading rule, fixed before running, was: a control within 1 point of the reservoir means the
+gain is capacity or history; a gap of at least 3 points, for at least 10 of 14 subjects, means the dynamics
+claim stands.
+
+\section{Results}
+
+\subsection{Across datasets}
+
+Table~\ref{tab:main} gives the primary results. On GRABMyo the reservoir met its win condition across days,
+held its accuracy on the third day, which again started from the day-1 model (81.3\% on day 2, 81.2\% on day 3,
+against LDA-TD's 78.8\% and 77.8\%), and also led
+within a day (85.5\% vs 82.2\%). The readout on the reservoir's inputs alone reached only 53.5\%, so the reservoir
+state does the work. The other datasets were mixed. On DB3 (a single session), overall accuracy favoured the
+reservoir mostly because of how each model handled rest; at a matched operating point capping rest
+false-activation at 10\% on validation data, the reservoir decoded 42.4\% of movements correctly against 25.6\% for
+LDA-TD, at similar test false-activation (9.3\% vs 8.0\%). Because DB3 has a single session and this analysis was
+specified after the first test look, it is treated as supporting rather than primary evidence. Across TMR surgery the reservoir tied LDA, although it led within each session. On DELTA (64 dense
+electrodes) all models were near ceiling and tied; a follow-up with common-average referencing for every model,
+specified after the first test look, gave the reservoir 43\% fewer errors (1.29\% vs 2.28\%, 7/7, $p = 0.016$), still
+short of its +2 point bar.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Primary comparisons with the clinical standard (LDA-TD). Gain is in accuracy points; ``Better'' counts
+subjects for whom the reservoir was more accurate. Win conditions were fixed before test scoring.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Dataset & Scenario & Reservoir & LDA-TD & Gain & Better & Win condition \\
+\midrule
+GRABMyo, 16 el. & cross-day, recalibrated & 81.3 & 78.3 & +2.9 & 25/33 & met ($p = 7\times10^{-5}$) \\
+DB3, 12 el. & single session, rest-gated$^a$ & 42.4 & 25.6 & +16.8 & 11/11 & met ($p = 0.001$) \\
+TMR, 32 el. & across surgery, recalibrated & 71.3 & 70.1 & +1.2 & 4/6 & not met \\
+TMR, 32 el. & within session (secondary) & 87.1 & 82.0 & +5.1 & 6/6 & -- \\
+DELTA, 64 el. & incremental, days 3--6 & 95.8 & 96.0 & $-0.2$ & 4/7 & not met \\
+Hyser, 64 el. & cross-day, recalibrated & 90.8 & 89.3 & +1.5 & 11/14 & not met ($p = 0.13$) \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\raggedright\footnotesize $^a$ Accuracy on movements with rest false-activation capped at 10\% on validation data;
+the operating-point analysis was specified after the first DB3 test look (Section~\ref{sec:disclosure}).
+\end{table}
+
+\subsection{The gain grows as electrodes are removed}
+
+The mixed picture in Table~\ref{tab:main} confounds electrode count with dataset, population and protocol. Hyser
+allows only the electrode count to vary. With 64 electrodes, LDA was already near ceiling and the reservoir's gain
+($+1.5$) missed the bar. In an exploratory sweep with each count tuned separately on the tuning subjects, the gain
+grew as electrodes were removed: $+1.7$ at 32, $+5.1$ at 16 and $+6.6$ at 8 electrodes, with the reservoir better
+for all 14 test subjects at 16 and 8 (Figure~\ref{fig:electrodes}). The same ordering appeared on the tuning
+subjects before the test subjects were scored.
+
+The sparse-electrode claim was then tested on four new layouts fixed in advance, requiring all four to pass
+(Table~\ref{tab:confirm}). All did, with gains of $+4.5$ to $+6.5$ points and the reservoir better for 13--14 of 14
+subjects. With 16 electrodes the reservoir nearly matched LDA with 32.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/electrodes.pdf}
+\caption{Hyser, cross-day with about 2\,min of recalibration, 14 test subjects. (a) Accuracy for the sweep layouts
+(circles) and the four alternative sparse layouts (diamonds; LDA shown as the stronger family on tuning data).
+(b) Per-subject gain over LDA-TD for the sweep layouts; bars are means.}
+\label{fig:electrodes}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Confirmation on four sparse layouts fixed before running (Hyser, cross-day recalibrated, test subjects
+7--20). The comparator is the stronger LDA family on tuning subjects.}
+\label{tab:confirm}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Layout & Comparator & Reservoir & LDA & Gain & Better & $p$ \\
+\midrule
+16a & LDA-TDAR & 86.0 & 80.9 & +5.1 & 14/14 & $1.2\times10^{-4}$ \\
+16b & LDA-TDAR & 86.4 & 82.0 & +4.5 & 13/14 & $3.7\times10^{-4}$ \\
+8a & LDA-TDAR & 79.8 & 74.8 & +5.0 & 13/14 & $2.4\times10^{-4}$ \\
+8b & LDA-TD & 81.7 & 75.2 & +6.5 & 13/14 & $3.7\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain is largest after recalibration. Within a single day it was smaller ($+0.3$, $+1.2$ and $+2.2$ points at 32,
+16 and 8 electrodes), and without recalibration every model collapsed (43--51\% on the new day) and the comparison
+was inconsistent.
+
+\subsection{The gain depends on the reservoir's dynamics}
+
+A reservoir differs from LDA in three ways at once: nonlinear capacity, memory of past inputs, and the specific
+recurrent dynamics that produce that memory. Figure~\ref{fig:controls} shows that capacity and explicit history do
+not reproduce the gain. Random nonlinear features on LDA's own features did not beat LDA. Adding 400\,ms of lagged
+TD features, with or without random features, made accuracy slightly worse than LDA. Lagged raw inputs with random
+features, and the reservoir without recurrence, were far worse. The reservoir beat every control for all 14 test
+subjects at both 16 and 8 electrodes, by 6.5--17.6 points, meeting the pre-specified reading rule.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/controls.pdf}
+\caption{Control models on Hyser, cross-day recalibrated, 34 gestures. Bars are means over 14 test subjects; dots
+are individual subjects. Every control uses a ridge readout with the reservoir's recalibration menu.}
+\label{fig:controls}
+\end{figure}
+
+\subsection{Continuous finger force: mostly nonlinearity on history}
+
+The Hyser analysis was repeated for continuous regression of the task finger's force (1DOF subset, 16 electrodes,
+calibration on one trial per finger, about 2\,min). Against standard decoders, which were a regression on 200\,ms
+amplitude envelopes and a Wiener filter on lagged envelopes, the reservoir met its pre-specified bar: $R^2$ 0.808
+against 0.726 for the Wiener filter ($+0.082$, 13/14, $p = 2.4\times10^{-4}$); with 64 electrodes the gain was
+$+0.041$ (11/14, $p = 0.049$). Unlike for gestures, a control adding random features to the Wiener filter's lagged
+envelopes recovered most of this gain, matching the reservoir within a day ($+0.004$, 7/14) and leaving a small
+cross-day edge ($+0.031$, 11/14, $p = 0.03$; a tie on tuning subjects) (Figure~\ref{fig:force}). For smooth force
+trajectories, nonlinearity on a few hundred milliseconds of envelope history is what matters, and the reservoir is
+one convenient way to provide it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/force.pdf}
+\caption{Finger-force regression on Hyser with 16 electrodes, 14 test subjects. The control with random features
+on the Wiener filter's lagged envelopes (grey) recovers most of the reservoir's gain.}
+\label{fig:force}
+\end{figure}
+
+\section{Discussion}
+
+\paragraph{Where reservoirs help.} Across five datasets, the reservoir's advantage over LDA was largest with few
+electrodes and after a change of day, and small or absent with dense arrays near ceiling. The Hyser sweep isolates
+the electrode count: the same people, gestures and protocol, with the gain rising from $+1.5$ to $+6.6$ points as
+electrodes were removed. This is the regime of clinical sockets, which carry a handful of electrode sites rather than dense arrays. A
+plausible interpretation is that with dense arrays, spatial information alone separates gestures and LDA's window
+features suffice, whereas with sparse electrodes the temporal structure of muscle activation carries more of the
+discriminative information, and a multi-timescale dynamical system extracts it better than a fixed window summary.
+One concrete hypothesis is that grasps differ in the order and timing with which muscles are recruited, during
+onset and in the adjustments that maintain a hold. A 200\,ms window reduces this to summary statistics. Leaky units
+with time constants from about 30\,ms to 1\,s keep a trace of what was activated and in what order, partly
+compensating for the missing spatial channels. This predicts that the reservoir's advantage should be largest
+shortly after gesture onset and should shrink when spatial resolution is restored. The second part matches the
+electrode sweep. The first was tested with a rule fixed before running: the gain early in each trial (0.2--1\,s)
+had to exceed the gain during the hold (2--4\,s) for at least 10 of 14 subjects at both 16 and 8 electrodes.
+At 16 electrodes it did (gain $+13.1$ points at 0.2--0.5\,s against $+4.8$ during the hold; 12/14, $p = 0.011$),
+but at 8 electrodes the gain was about constant through the trial ($+7.8$ early, $+7.3$ during the hold; 6/14),
+so the test was inconclusive. In both cases a substantial gain persisted through the steady hold, so the timing
+of recruitment at onset explains at most part of the advantage; the reservoir also extracts more information
+from sustained contractions than a 200\,ms window does.
+
+\paragraph{A boundary: reinnervation surgery.} TMR moves nerves to new muscle targets, so the signal-to-gesture
+mapping after surgery is largely new rather than shifted. There, recalibration amounts to relearning from one to
+three repetitions per class, every model lost about 13 points from tuning to test, and the reservoir only tied LDA
+(although its edge grew from $-1.2$ to $+1.9$ points as calibration grew from one to three repetitions). Pooled
+recalibration helps when the new day resembles the old one; it cannot replace retraining after anatomical change.
+
+\paragraph{Why it is the dynamics.} The controls rule out the two obvious alternative explanations for gestures:
+neither nonlinear capacity on LDA's features nor explicit history (lags up to 400\,ms) reproduces the gain. For
+continuous force the opposite held, which suggests a useful distinction: tasks needing smooth history are well
+served by any nonlinear model on lagged envelopes, while discrete gesture decoding under day-to-day shift benefits
+from the reservoir's recurrent dynamics specifically.
+
+\paragraph{Practicality.} The reservoir keeps LDA's deployment properties. Training and recalibration are a single
+ridge solve, and the update is a sparse matrix-vector product every 10\,ms.
+
+\needspace{6\baselineskip}
+\paragraph{Limitations.}
+\begin{itemize}
+  \item The Hyser sparse-electrode confirmation and all control analyses reuse the same 14 test subjects as the
+  exploratory sweep; only the electrode layouts and models are new. An independent sparse-electrode, multi-day
+  dataset is needed for a fully independent replication.
+  \item Most participants are able-bodied. The amputee datasets (DB3, TMR) are small, and their results are mixed.
+  \item Trials were recorded separately and joined into streams, creating abrupt transitions; there are no dynamic
+  movements or limb-position changes.
+  \item LDA-TD stands in for commercial controllers, whose algorithms are proprietary and often include rest gating
+  and other refinements.
+  \item Each new day was recalibrated from the same day-1 model. Whether accumulating
+  calibrations over weeks of use improves accuracy further was not tested; DELTA's cumulative protocol showed no clear trend, but
+  was near ceiling.
+  \item Results are offline. Online, closed-loop evaluation with users is the necessary next step.
+  \item The protocols were recorded in a working log, not an external registry, so the claim that they preceded
+  each test run rests on the author's record.
+\end{itemize}
+
+\subsection{Protocol changes and disclosures}\label{sec:disclosure}
+
+\begin{itemize}
+  \item \textbf{GRABMyo:} the protocol was amended twice during tuning, before any test subject was loaded: adding
+  equivalent recalibration and rescaling options to the reservoir, and switching from per-trial resets to continuous
+  streams (which removed an advantage for the reservoir).
+  \item \textbf{DB3:} the overall-accuracy win was traced to rest handling, so balanced and clinical operating-point
+  analyses were specified after the first test look. Both are reported.
+  \item \textbf{DELTA:} the common-average-referencing comparison was specified after the first test look and is
+  exploratory.
+  \item \textbf{Hyser gestures:} the 64-electrode primary did not meet its bar. The electrode sweep was exploratory;
+  the four-layout confirmation and the reading rule for the controls were fixed before running. Because Hyser has no
+  rest class, the zero-crossing threshold was set from the quietest 10\% of training windows.
+  \item \textbf{Hyser force:} a scoring bug (z-scored predictions compared with raw force) was found and fixed on
+  tuning subjects. The ridge grid was then extended downward for all models, because the baselines selected its
+  smallest value. Test subjects were scored once afterwards. The force controls were added after the test.
+\end{itemize}
+
+\section{Conclusion}
+
+A fixed echo state network with a closed-form, pooled recalibration improves on the clinical LDA standard for
+cross-day gesture decoding, by about 5--7 points with 8--16 electrodes, and the improvement depends on the network's
+recurrent dynamics rather than on added capacity or history. With dense electrode arrays the advantage largely
+disappears. These conditions, few electrodes and a new day, are those of everyday prosthesis use, which makes
+reservoirs a practical candidate for embedded myoelectric control, pending online evaluation with users.
+
+\section*{Data and code availability}
+All datasets are public (Table~\ref{tab:data}). Analysis code, configuration files and per-subject results
+\todo{will be released at repository URL}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

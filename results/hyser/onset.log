@@ -1,0 +1,12 @@
+onset test, 16 electrodes, D2c, subjects 7-20 (reproduces the locked test run exactly; 220 s)
+  gain (reservoir - LDA-TD, pts) by time since onset: 0.2-0.5s +13.1  0.5-1.0s +7.6  1.0-2.0s +1.9  2.0-4.0s +4.8
+  accuracy early (0.2-1 s): reservoir 66.2  LDA 56.6 | late (2-4 s): reservoir 92.6  LDA 87.8
+  early gain - late gain: +4.86 pts, positive for 12/14, Wilcoxon p = 0.011
+onset test, 8 electrodes, D2c, subjects 7-20 (reproduces the locked test run exactly; 208 s)
+  gain (reservoir - LDA-TD, pts) by time since onset: 0.2-0.5s +7.8  0.5-1.0s +7.7  1.0-2.0s +4.3  2.0-4.0s +7.3
+  accuracy early (0.2-1 s): reservoir 56.4  LDA 48.7 | late (2-4 s): reservoir 88.9  LDA 81.6
+  early gain - late gain: +0.45 pts, positive for 6/14, Wilcoxon p = 1
+onset test, 64 electrodes, D2c, subjects 7-20 (reproduces the locked test run exactly; 361 s)
+  gain (reservoir - LDA-TD, pts) by time since onset: 0.2-0.5s +2.1  0.5-1.0s -0.9  1.0-2.0s +1.1  2.0-4.0s +2.3
+  accuracy early (0.2-1 s): reservoir 72.0  LDA 71.8 | late (2-4 s): reservoir 95.2  LDA 92.9
+  early gain - late gain: -2.07 pts, positive for 5/14, Wilcoxon p = 0.14

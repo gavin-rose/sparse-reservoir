@@ -1,0 +1,16 @@
+
+force dev, 16 electrodes: task-finger R2, mean over subjects 1-6 (126 s)
+  D2c  env 0.814  wiener 0.859  esn 0.906  readout_u 0.410
+  D2n  env 0.603  wiener 0.622  esn 0.743  readout_u 0.333
+  W    env 0.791  wiener 0.830  esn 0.888  readout_u 0.383
+  D2c  ESN - env: +0.092, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - wiener: +0.047, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +0.496, ESN better for 6/6, Wilcoxon p = 0.031
+  D2n  ESN - env: +0.140, ESN better for 6/6, Wilcoxon p = 0.031
+  D2n  ESN - wiener: +0.121, ESN better for 6/6, Wilcoxon p = 0.031
+  D2n  ESN - readout_u: +0.410, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - env: +0.097, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - wiener: +0.058, ESN better for 5/6, Wilcoxon p = 0.062
+  W    ESN - readout_u: +0.505, ESN better for 6/6, Wilcoxon p = 0.031
+  comparator (from dev): wiener
+choice: {"D2c|env": [[false, "calib"], 1e-05, ["calib"], 250], "D2c|wiener": [[false, 5, "calib"], 1e-05, ["calib"], 0], "D2c|esn": ["day1", 0.01, ["pool", 10], 0], "D2c|readout_u": ["calib", 1e-05, ["calib"], 250], "D2n|env": [[false, "day1"], 0.001, ["none"], 250], "D2n|wiener": [[false, 5, "day1"], 0.01, ["none"], 0], "D2n|esn": ["day1", 0.01, ["none"], 0], "D2n|readout_u": ["day1", 1e-05, ["none"], 250], "W|env": [[false, "day1"], 1e-05, ["none"], 250], "W|wiener": [[false, 5, "day1"], 1e-05, ["none"], 0], "W|esn": ["day1", 0.001, ["none"], 0], "W|readout_u": ["day1", 1e-05, ["none"], 250], "comparator": "wiener"}

@@ -1,0 +1,19 @@
+reproduction check (overall accuracy with plain argmax vs the test run):
+  esn       max |diff| = 0.000 pp
+  lda_td    max |diff| = 0.000 pp
+  lda_tdar  max |diff| = 0.000 pp
+
+db3s at matched operating points (rest threshold tuned per subject on repetition 3), mean % over 11:
+metric                                    esn     lda_td   lda_tdar
+balanced                                 54.2       37.4       41.4
+active                                   54.2       36.4       40.7
+overall                                  48.8       36.8       39.4
+rest_false_move                          63.1       65.4       66.5
+missed_move                               2.8        6.7        5.5
+wrong_movement                           43.0       56.9       53.8
+balanced_argmax                          41.8       37.1       41.0
+balanced: ESN - lda_td: +16.81 pp, ESN better 11/11, Wilcoxon p = 0.00098
+balanced: ESN - lda_tdar: +12.87 pp, ESN better 9/11, Wilcoxon p = 0.0049
+per subject balanced ESN: [68.3, 62.8, 62.3, 52.6, 48.4, 52.6, 11.5, 59.0, 69.5, 42.1, 67.4]
+per subject balanced LDA-TD: [43.6, 43.8, 43.4, 25.8, 35.8, 52.3, 9.9, 34.7, 49.3, 29.9, 43.2]
+chosen percentiles: {'esn': [72, 72, 49, 93, 81, 99, 99, 75, 61, 97, 85], 'lda_td': [90, 77, 40, 72, 72, 99, 99, 71, 81, 98, 87], 'lda_tdar': [80, 59, 42, 84, 83, 99, 96, 98, 68, 99, 87]}

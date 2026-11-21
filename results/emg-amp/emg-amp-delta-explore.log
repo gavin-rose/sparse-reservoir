@@ -1,0 +1,7 @@
+DELTA exploratory (choice on day 2; days 3-6 mean, 7 subjects; P07 = limb difference)
+  esn            day2  95.5  days3-6  96.6  vs LDA-TD +0.67 (5/7, p=0.58)  P07  90.4  [esn|{"N": 2000, "inp": 0.5, "leak": 0.3, "leak_min": 0.3} (0.1, ('pool', 3), 1)]
+  fusion         day2  95.4  days3-6  97.2  vs LDA-TD +1.24 (5/7, p=0.22)  P07  92.6  [fusion|{"N": 2000, "inp": 1.0, "leak": 0.3, "leak_min": 0.3} (0.1, ('pool', 3), 1)]
+  lda_td         day2  93.8  days3-6  96.0  vs LDA-TD +0.00 (0/7, p=nan)  P07  93.6  [lda_td ((0.01, 'day1'), ('adapt', 0.9), 1)]
+  CAR esn        day2  97.9  days3-6  98.7  vs LDA-TD +2.75 (7/7, p=0.016)  P07  96.6  [esn|{"N": 2000, "inp": 0.5, "leak": 1.0, "leak_min": 0.03333333333333333} (0.01, ('pool', 1), 1)]
+  CAR fusion     day2  97.9  days3-6  98.6  vs LDA-TD +2.64 (7/7, p=0.016)  P07  96.1  [fusion|{"N": 2000, "inp": 0.5, "leak": 0.3, "leak_min": 0.3} (0.1, ('pool', 1), 1)]
+  CAR lda_td     day2  96.2  days3-6  97.4  vs LDA-TD +1.40 (5/7, p=0.11)  P07  92.9  [lda_td ((0.001, 'day1'), ('pool', 1), 1)]

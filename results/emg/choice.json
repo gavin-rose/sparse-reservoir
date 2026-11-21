@@ -1,0 +1,64 @@
+{
+ "lda_td": {
+  "c": 0.5,
+  "gamma": [
+   0.001,
+   "calib"
+  ],
+  "recal": [
+   "pool",
+   3
+  ],
+  "K": 5
+ },
+ "lda_tdar": {
+  "c": 0.5,
+  "gamma": [
+   0.001,
+   "calib"
+  ],
+  "recal": [
+   "pool",
+   3
+  ],
+  "K": 5
+ },
+ "esn": {
+  "cfg": {
+   "N": 1000,
+   "leak": 0.1,
+   "leak_min": 0.0033333333333333335,
+   "inp": 1.0,
+   "sr": 0.5
+  },
+  "variant": [
+   "mavwl",
+   "calib"
+  ],
+  "ridge": 0.01,
+  "recal": [
+   "pool",
+   3
+  ],
+  "K": 1
+ },
+ "readout_u": {
+  "cfg": {
+   "N": 0,
+   "leak": 0,
+   "leak_min": 0,
+   "inp": 0,
+   "sr": 0
+  },
+  "variant": [
+   "mavwl",
+   "day1"
+  ],
+  "ridge": 0.001,
+  "recal": [
+   "pool",
+   10
+  ],
+  "K": 5
+ }
+}

@@ -1,0 +1,102 @@
+=== CH=32 dev
+
+hyser dev: accuracy %, mean over subjects 1-6 (116 s)
+  D2c  esn  92.8  lda_td  92.4  lda_tdar  92.2  readout_u  71.8
+  D2n  esn  35.4  lda_td  35.2  lda_tdar  34.8  readout_u  36.8
+  W    esn  90.2  lda_td  89.8  lda_tdar  89.5  readout_u  73.0
+  D2c  ESN - lda_td: +0.35 pts, ESN better for 4/6, Wilcoxon p = 0.56
+  D2c  ESN - lda_tdar: +0.57 pts, ESN better for 4/6, Wilcoxon p = 0.44
+  D2c  ESN - readout_u: +21.03 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2n  ESN - lda_td: +0.27 pts, ESN better for 3/6, Wilcoxon p = 0.91
+  D2n  ESN - lda_tdar: +0.66 pts, ESN better for 3/6, Wilcoxon p = 0.84
+  D2n  ESN - readout_u: -1.37 pts, ESN better for 4/6, Wilcoxon p = 1
+  W    ESN - lda_td: +0.32 pts, ESN better for 2/6, Wilcoxon p = 0.84
+  W    ESN - lda_tdar: +0.64 pts, ESN better for 4/6, Wilcoxon p = 0.69
+  W    ESN - readout_u: +17.18 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  per subject (D2c) ESN: [94.5, 94.2, 94.2, 96.7, 82.5, 94.6]
+choice: {"D2c|esn": ["calib", 0.1, ["pool", 3], 1], "D2c|lda_td": [0.25, [0.001, "calib"], ["adapt", 0.9], 1], "D2c|lda_tdar": [0.25, [0.001, "calib"], ["pool", 10], 3], "D2c|readout_u": ["day1", 0.001, ["calib"], 5], "D2n|esn": ["day1", 0.1, ["none"], 1], "D2n|lda_td": [0.25, [0.3, "day1"], ["none"], 3], "D2n|lda_tdar": [0.25, [0.3, "day1"], ["none"], 3], "D2n|readout_u": ["day1", 0.001, ["none"], 5], "W|esn": ["day1", 0.1, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 1], "W|lda_tdar": [0.25, [0.001, "day1"], ["none"], 3], "W|readout_u": ["day1", 0.001, ["none"], 5]}
+=== CH=32 test
+
+hyser test: accuracy %, mean over subjects 7-20 (257 s)
+  D2c  esn  89.0  lda_td  87.3  lda_tdar  86.8  readout_u  71.0
+  D2n  esn  45.9  lda_td  48.7  lda_tdar  48.4  readout_u  35.9
+  W    esn  87.6  lda_td  87.3  lda_tdar  87.0  readout_u  72.0
+  D2c  ESN - lda_td: +1.74 pts, ESN better for 12/14, Wilcoxon p = 0.042
+  D2c  ESN - lda_tdar: +2.18 pts, ESN better for 11/14, Wilcoxon p = 0.013
+  D2c  ESN - readout_u: +18.06 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2n  ESN - lda_td: -2.73 pts, ESN better for 7/14, Wilcoxon p = 0.63
+  D2n  ESN - lda_tdar: -2.49 pts, ESN better for 8/14, Wilcoxon p = 0.76
+  D2n  ESN - readout_u: +9.98 pts, ESN better for 12/14, Wilcoxon p = 0.025
+  W    ESN - lda_td: +0.28 pts, ESN better for 10/14, Wilcoxon p = 0.3
+  W    ESN - lda_tdar: +0.63 pts, ESN better for 11/14, Wilcoxon p = 0.15
+  W    ESN - readout_u: +15.62 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  per subject (D2c) ESN: [93.1, 87.0, 91.1, 93.2, 90.2, 90.9, 91.8, 82.6, 91.2, 76.2, 91.1, 88.8, 90.1, 88.9]
+choice: {"D2c|esn": ["calib", 0.1, ["pool", 3], 1], "D2c|lda_td": [0.25, [0.001, "calib"], ["adapt", 0.9], 1], "D2c|lda_tdar": [0.25, [0.001, "calib"], ["pool", 10], 3], "D2c|readout_u": ["day1", 0.001, ["calib"], 5], "D2n|esn": ["day1", 0.1, ["none"], 1], "D2n|lda_td": [0.25, [0.3, "day1"], ["none"], 3], "D2n|lda_tdar": [0.25, [0.3, "day1"], ["none"], 3], "D2n|readout_u": ["day1", 0.001, ["none"], 5], "W|esn": ["day1", 0.1, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 1], "W|lda_tdar": [0.25, [0.001, "day1"], ["none"], 3], "W|readout_u": ["day1", 0.001, ["none"], 5]}
+=== CH=16 dev
+
+hyser dev: accuracy %, mean over subjects 1-6 (71 s)
+  D2c  esn  91.3  lda_td  88.3  lda_tdar  88.2  readout_u  57.1
+  D2n  esn  54.5  lda_td  52.7  lda_tdar  52.6  readout_u  37.7
+  W    esn  88.4  lda_td  86.7  lda_tdar  86.8  readout_u  58.2
+  D2c  ESN - lda_td: +3.01 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_tdar: +3.11 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +34.21 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2n  ESN - lda_td: +1.79 pts, ESN better for 3/6, Wilcoxon p = 0.69
+  D2n  ESN - lda_tdar: +1.93 pts, ESN better for 3/6, Wilcoxon p = 0.69
+  D2n  ESN - readout_u: +16.79 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_td: +1.71 pts, ESN better for 5/6, Wilcoxon p = 0.22
+  W    ESN - lda_tdar: +1.60 pts, ESN better for 5/6, Wilcoxon p = 0.22
+  W    ESN - readout_u: +30.15 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  per subject (D2c) ESN: [91.8, 93.7, 93.2, 94.8, 81.4, 92.9]
+choice: {"D2c|esn": ["day1", 0.1, ["pool", 10], 1], "D2c|lda_td": [0.25, [0.003, "calib"], ["pool", 10], 5], "D2c|lda_tdar": [0.25, [0.003, "calib"], ["adapt", 0.9], 5], "D2c|readout_u": ["day1", 0.001, ["pool", 10], 5], "D2n|esn": ["day1", 0.01, ["none"], 1], "D2n|lda_td": [0.25, [0.1, "day1"], ["none"], 5], "D2n|lda_tdar": [0.25, [0.1, "day1"], ["none"], 5], "D2n|readout_u": ["day1", 0.01, ["none"], 5], "W|esn": ["day1", 0.1, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 5], "W|lda_tdar": [0.25, [0.001, "day1"], ["none"], 5], "W|readout_u": ["day1", 0.01, ["none"], 5]}
+=== CH=16 test
+
+hyser test: accuracy %, mean over subjects 7-20 (175 s)
+  D2c  esn  87.7  lda_td  82.7  lda_tdar  82.5  readout_u  56.8
+  D2n  esn  50.5  lda_td  49.3  lda_tdar  49.5  readout_u  34.3
+  W    esn  84.3  lda_td  83.1  lda_tdar  83.1  readout_u  57.8
+  D2c  ESN - lda_td: +5.07 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_tdar: +5.21 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - readout_u: +30.88 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2n  ESN - lda_td: +1.25 pts, ESN better for 9/14, Wilcoxon p = 0.5
+  D2n  ESN - lda_tdar: +1.01 pts, ESN better for 7/14, Wilcoxon p = 0.86
+  D2n  ESN - readout_u: +16.25 pts, ESN better for 13/14, Wilcoxon p = 0.00024
+  W    ESN - lda_td: +1.18 pts, ESN better for 11/14, Wilcoxon p = 0.068
+  W    ESN - lda_tdar: +1.18 pts, ESN better for 11/14, Wilcoxon p = 0.091
+  W    ESN - readout_u: +26.48 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  per subject (D2c) ESN: [91.4, 85.7, 90.7, 91.6, 90.7, 88.1, 86.9, 80.8, 90.0, 78.4, 90.7, 87.4, 90.0, 85.8]
+choice: {"D2c|esn": ["day1", 0.1, ["pool", 10], 1], "D2c|lda_td": [0.25, [0.003, "calib"], ["pool", 10], 5], "D2c|lda_tdar": [0.25, [0.003, "calib"], ["adapt", 0.9], 5], "D2c|readout_u": ["day1", 0.001, ["pool", 10], 5], "D2n|esn": ["day1", 0.01, ["none"], 1], "D2n|lda_td": [0.25, [0.1, "day1"], ["none"], 5], "D2n|lda_tdar": [0.25, [0.1, "day1"], ["none"], 5], "D2n|readout_u": ["day1", 0.01, ["none"], 5], "W|esn": ["day1", 0.1, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 5], "W|lda_tdar": [0.25, [0.001, "day1"], ["none"], 5], "W|readout_u": ["day1", 0.01, ["none"], 5]}
+=== CH=8 dev
+
+hyser dev: accuracy %, mean over subjects 1-6 (63 s)
+  D2c  esn  87.9  lda_td  83.5  lda_tdar  83.4  readout_u  42.8
+  D2n  esn  49.7  lda_td  49.1  lda_tdar  49.1  readout_u  28.1
+  W    esn  84.7  lda_td  79.1  lda_tdar  79.1  readout_u  42.8
+  D2c  ESN - lda_td: +4.36 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - lda_tdar: +4.55 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2c  ESN - readout_u: +45.08 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  D2n  ESN - lda_td: +0.61 pts, ESN better for 4/6, Wilcoxon p = 1
+  D2n  ESN - lda_tdar: +0.59 pts, ESN better for 4/6, Wilcoxon p = 1
+  D2n  ESN - readout_u: +21.62 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_td: +5.61 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - lda_tdar: +5.65 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  W    ESN - readout_u: +41.95 pts, ESN better for 6/6, Wilcoxon p = 0.031
+  per subject (D2c) ESN: [88.7, 88.7, 89.0, 93.2, 77.1, 90.7]
+choice: {"D2c|esn": ["day1", 0.01, ["pool", 10], 1], "D2c|lda_td": [0.25, [0.003, "calib"], ["pool", 100], 5], "D2c|lda_tdar": [0.25, [0.001, "calib"], ["pool", 100], 5], "D2c|readout_u": ["calib", 0.01, ["pool", 10], 5], "D2n|esn": ["day1", 0.01, ["none"], 1], "D2n|lda_td": [0.25, [0.01, "day1"], ["none"], 5], "D2n|lda_tdar": [0.25, [0.01, "day1"], ["none"], 5], "D2n|readout_u": ["day1", 0.001, ["none"], 5], "W|esn": ["day1", 0.01, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 5], "W|lda_tdar": [1.0, [0.001, "day1"], ["none"], 5], "W|readout_u": ["day1", 0.001, ["none"], 5]}
+=== CH=8 test
+
+hyser test: accuracy %, mean over subjects 7-20 (166 s)
+  D2c  esn  82.9  lda_td  76.3  lda_tdar  76.3  readout_u  43.9
+  D2n  esn  45.8  lda_td  43.1  lda_tdar  43.3  readout_u  25.8
+  W    esn  79.6  lda_td  77.3  lda_tdar  75.0  readout_u  42.1
+  D2c  ESN - lda_td: +6.60 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - lda_tdar: +6.55 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2c  ESN - readout_u: +39.03 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2n  ESN - lda_td: +2.71 pts, ESN better for 9/14, Wilcoxon p = 0.14
+  D2n  ESN - lda_tdar: +2.52 pts, ESN better for 9/14, Wilcoxon p = 0.22
+  D2n  ESN - readout_u: +20.06 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  W    ESN - lda_td: +2.23 pts, ESN better for 12/14, Wilcoxon p = 0.035
+  W    ESN - lda_tdar: +4.61 pts, ESN better for 13/14, Wilcoxon p = 0.00024
+  W    ESN - readout_u: +37.44 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  per subject (D2c) ESN: [87.7, 78.8, 87.7, 88.5, 82.2, 86.6, 87.3, 73.1, 85.8, 69.9, 85.6, 77.8, 86.8, 82.5]
+choice: {"D2c|esn": ["day1", 0.01, ["pool", 10], 1], "D2c|lda_td": [0.25, [0.003, "calib"], ["pool", 100], 5], "D2c|lda_tdar": [0.25, [0.001, "calib"], ["pool", 100], 5], "D2c|readout_u": ["calib", 0.01, ["pool", 10], 5], "D2n|esn": ["day1", 0.01, ["none"], 1], "D2n|lda_td": [0.25, [0.01, "day1"], ["none"], 5], "D2n|lda_tdar": [0.25, [0.01, "day1"], ["none"], 5], "D2n|readout_u": ["day1", 0.001, ["none"], 5], "W|esn": ["day1", 0.01, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 5], "W|lda_tdar": [1.0, [0.001, "day1"], ["none"], 5], "W|readout_u": ["day1", 0.001, ["none"], 5]}

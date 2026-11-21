@@ -1,0 +1,34 @@
+{
+ "lda_td": {
+  "c": 0.5,
+  "gamma": 0.01,
+  "recal": [
+   "pool",
+   10
+  ],
+  "K": 5
+ },
+ "lda_tdar": {
+  "c": 0.5,
+  "gamma": 0.01,
+  "recal": [
+   "pool",
+   3
+  ],
+  "K": 5
+ },
+ "esn": {
+  "cfg": {
+   "N": 1000,
+   "inp": 1.0,
+   "leak": 0.3,
+   "leak_min": 0.01,
+   "sr": 0.5
+  },
+  "ridge": 0.1,
+  "recal": [
+   "calib"
+  ],
+  "K": 5
+ }
+}

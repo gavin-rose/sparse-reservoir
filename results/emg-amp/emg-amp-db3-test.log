@@ -1,0 +1,9 @@
+db3 test: 11 subjects in 155s
+
+db3 test (accuracy %, mean over 11 subjects)
+  W: esn  59.3  lda_td  42.0  lda_tdar  44.1  readout_u  41.3
+  ESN - lda_td (W): +17.35 pp, ESN better for 10/11, Wilcoxon p = 0.002
+  ESN - lda_tdar (W): +15.23 pp, ESN better for 10/11, Wilcoxon p = 0.002
+  ESN - readout_u (W): +18.06 pp, ESN better for 10/11, Wilcoxon p = 0.002
+  per subject ESN: [69.8, 70.7, 82.1, 55.0, 55.5, 39.5, 24.9, 67.0, 76.9, 39.5, 71.7]
+choice: {"W|esn": ["day1", 0.001, ["none"], 5], "W|lda_td": [1.0, [0.001, "day1"], ["none"], 5], "W|lda_tdar": [1.0, [0.001, "day1"], ["none"], 5], "W|readout_u": ["day1", 1.0, ["none"], 5]}

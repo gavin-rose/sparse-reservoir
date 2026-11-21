@@ -1,0 +1,17 @@
+LDA done 45s
+ESN done 2261s
+top ESN configs (tuning, stream S2):
+   79.6%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "calib", "sr": 0.5}  (0.01, ('pool', 3), 1)
+   79.1%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "day1", "sr": 0.5}  (0.01, ('pool', 3), 1)
+   79.0%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "calib", "sr": 0.5}  (0.1, ('pool', 10), 1)
+   78.9%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.3, "leak_min": 0.01, "norm": "day1", "sr": 0.5}  (0.1, ('pool', 3), 1)
+   78.3%  {"N": 1000, "inp": 1.0, "inputs": "mavwl", "leak": 1.0, "leak_min": 0.03333333333333333, "norm": "calib", "sr": 0.5}  (0.01, ('pool', 3), 3)
+   77.9%  {"N": 1000, "inp": 3.0, "inputs": "mavwl", "leak": 0.1, "leak_min": 0.0033333333333333335, "norm": "calib", "sr": 0.5}  (0.1, ('pool', 3), 1)
+
+tune subjects 1-10, continuous streams (accuracy %, mean over subjects; active-only in brackets)
+model            S0 within     S1 no recal        S2 recal   S2 day2   S2 day3
+lda_td         74.8 (73.5)     61.2 (59.7)     76.2 (75.4)      77.9      74.5
+lda_tdar       74.6 (73.3)     61.4 (59.8)     76.2 (75.3)      77.9      74.5
+readout_u      48.4 (45.3)     45.6 (42.9)     52.1 (49.5)      52.9      51.3
+esn            79.7 (79.5)     62.3 (61.2)     79.6 (79.1)      81.2      78.1
+choices: {"lda_td": {"c": 0.5, "gamma": [0.001, "calib"], "recal": ["pool", 3], "K": 5}, "lda_tdar": {"c": 0.5, "gamma": [0.001, "calib"], "recal": ["pool", 3], "K": 5}, "readout_u": {"cfg": {"N": 0, "leak": 0, "leak_min": 0, "inp": 0, "sr": 0}, "variant": ["mavwl", "day1"], "ridge": 0.001, "recal": ["pool", 10], "K": 5}, "esn": {"cfg": {"N": 1000, "leak": 0.3, "leak_min": 0.01, "inp": 1.0, "sr": 0.5}, "variant": ["mavwl", "calib"], "ridge": 0.01, "recal": ["pool", 3], "K": 1}}

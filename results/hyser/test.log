@@ -1,0 +1,30 @@
+  subject 7 done (86 s)
+  subject 8 done (86 s)
+  subject 9 done (86 s)
+  subject 10 done (177 s)
+  subject 11 done (177 s)
+  subject 12 done (178 s)
+  subject 13 done (267 s)
+  subject 14 done (267 s)
+  subject 15 done (267 s)
+  subject 16 done (344 s)
+  subject 17 done (355 s)
+  subject 18 done (355 s)
+  subject 19 done (408 s)
+  subject 20 done (413 s)
+
+hyser test: accuracy %, mean over subjects 7-20 (413 s)
+  D2c  esn  90.8  lda_td  89.3  lda_tdar  88.0  readout_u  78.7
+  D2n  esn  45.7  lda_td  42.6  lda_tdar  42.3  readout_u  40.8
+  W    esn  88.7  lda_td  88.6  lda_tdar  88.1  readout_u  78.7
+  D2c  ESN - lda_td: +1.54 pts, ESN better for 11/14, Wilcoxon p = 0.13
+  D2c  ESN - lda_tdar: +2.85 pts, ESN better for 11/14, Wilcoxon p = 0.0023
+  D2c  ESN - readout_u: +12.10 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  D2n  ESN - lda_td: +3.11 pts, ESN better for 9/14, Wilcoxon p = 0.54
+  D2n  ESN - lda_tdar: +3.45 pts, ESN better for 9/14, Wilcoxon p = 0.63
+  D2n  ESN - readout_u: +4.95 pts, ESN better for 11/14, Wilcoxon p = 0.15
+  W    ESN - lda_td: +0.11 pts, ESN better for 9/14, Wilcoxon p = 0.38
+  W    ESN - lda_tdar: +0.59 pts, ESN better for 11/14, Wilcoxon p = 0.12
+  W    ESN - readout_u: +10.03 pts, ESN better for 14/14, Wilcoxon p = 0.00012
+  per subject (D2c) ESN: [93.9, 89.1, 95.1, 93.8, 91.3, 92.4, 90.5, 86.1, 92.0, 82.1, 93.8, 89.9, 90.8, 91.1]
+choice: {"D2c|esn": ["calib", 0.1, ["pool", 3], 1], "D2c|lda_td": [0.25, [0.001, "calib"], ["pool", 10], 1], "D2c|lda_tdar": [0.5, [0.001, "calib"], ["pool", 10], 3], "D2c|readout_u": ["calib", 0.001, ["calib"], 5], "D2n|esn": ["day1", 1.0, ["none"], 1], "D2n|lda_td": [0.25, [0.3, "day1"], ["none"], 1], "D2n|lda_tdar": [0.25, [0.3, "day1"], ["none"], 3], "D2n|readout_u": ["day1", 0.1, ["none"], 5], "W|esn": ["day1", 0.1, ["none"], 1], "W|lda_td": [0.25, [0.001, "day1"], ["none"], 1], "W|lda_tdar": [0.25, [0.001, "day1"], ["none"], 3], "W|readout_u": ["day1", 0.01, ["none"], 5]}

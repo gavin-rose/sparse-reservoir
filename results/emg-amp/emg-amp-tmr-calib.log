@@ -1,0 +1,18 @@
+
+k = 1 calibration repetition(s): test reps 6-8, 6 amputees
+  esn       tune  78.0  test  68.3  [73.9, 59.4, 57.0, 77.3, 71.1, 71.0]
+  lda_td    tune  77.0  test  69.5  [70.8, 61.5, 57.0, 80.0, 73.1, 74.7]   reservoir -1.23 pp, better 1/6, p=0.38
+  lda_tdar  tune  77.0  test  69.2  [72.8, 63.2, 57.2, 78.3, 72.9, 70.9]   reservoir -0.93 pp, better 2/6, p=0.31
+  settings: {'esn': '{"N": 2000, "inp": 0.5, "leak": 1.0, "leak_min": 0.03333333333333333}|calib1 (0.1, (\'calib\',), 5)', 'lda_td': "w300c1.0 ((0.3, 'calib'), ('adapt', 0.9), 1)", 'lda_tdar': "w300c1.0 ((0.1, 'calib'), ('adapt', 0.9), 3)"}
+
+k = 2 calibration repetition(s) (primary): test reps 6-8, 6 amputees
+  esn       tune  80.7  test  71.5  [75.0, 56.7, 65.1, 78.5, 76.4, 77.0]
+  lda_td    tune  78.3  test  70.1  [72.7, 61.1, 62.2, 78.5, 73.3, 72.9]   reservoir +1.34 pp, better 4/6, p=0.62
+  lda_tdar  tune  79.0  test  70.1  [73.1, 62.4, 61.6, 78.6, 72.5, 72.5]   reservoir +1.33 pp, better 4/6, p=0.56
+  settings: {'esn': '{"N": 2000, "inp": 0.5, "leak": 1.0, "leak_min": 0.03333333333333333}|calib2 (0.1, (\'pool\', 10), 5)', 'lda_td': "w300c1.0 ((0.1, 'calib'), ('adapt', 0.9), 1)", 'lda_tdar': "w300c1.0 ((0.01, 'calib'), ('adapt', 0.9), 3)"}
+
+k = 3 calibration repetition(s): test reps 6-8, 6 amputees
+  esn       tune  84.3  test  75.2  [81.3, 62.0, 67.9, 84.4, 78.1, 77.4]
+  lda_td    tune  82.1  test  73.3  [75.1, 59.9, 64.6, 85.0, 77.5, 77.8]   reservoir +1.88 pp, better 4/6, p=0.16
+  lda_tdar  tune  82.1  test  71.9  [75.6, 59.2, 62.4, 84.7, 75.9, 73.7]   reservoir +3.25 pp, better 5/6, p=0.062
+  settings: {'esn': '{"N": 2000, "inp": 1.0, "leak": 0.3, "leak_min": 0.01}|calib3 (0.1, (\'pool\', 10), 1)', 'lda_td': "w300c1.0 ((0.1, 'calib'), ('adapt', 0.9), 1)", 'lda_tdar': "w300c1.0 ((0.003, 'calib'), ('adapt', 0.9), 3)"}

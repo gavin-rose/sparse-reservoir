@@ -1,0 +1,11 @@
+/data/*
+!/data/README.md
+__pycache__/
+*.pyc
+.DS_Store
+/paper/*.pdf
+/paper/*.aux
+/paper/*.log
+/paper/*.bbl
+/paper/*.blg
+/paper/*.out

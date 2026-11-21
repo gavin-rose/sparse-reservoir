@@ -1,0 +1,5 @@
+db3 tune: 11 subjects in 142s
+
+db3 tune (accuracy %, mean over 11 subjects)
+  W: esn  57.9  lda_td  40.9  lda_tdar  43.4  readout_u  42.2
+choice: {"W|esn": ["day1", 0.001, ["none"], 5], "W|lda_td": [1.0, [0.001, "day1"], ["none"], 5], "W|lda_tdar": [1.0, [0.001, "day1"], ["none"], 5], "W|readout_u": ["day1", 1.0, ["none"], 5]}
