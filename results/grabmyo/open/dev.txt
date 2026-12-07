@@ -1,0 +1,9 @@
+GRABMyo unknown-gesture rejection (dev), subjects 1-10, S2 days 2-3, 11 known + rest, 5 unknown (362 s)
+  AUROC / unknown fire at 90% known-active accepted (test-set threshold):
+    esn     max 0.711/70%  margin 0.733/71%  dist 0.791/57%
+    lda_td  max 0.622/81%  margin 0.618/82%  dist 0.631/76%
+    PRIMARY AUROC (dist) reservoir - LDA-TD: +0.160, reservoir higher for 10/10, Wilcoxon p = 0.002
+  deployable threshold (q = 20): known-active accepted / unknown fire / unknown grip fire / accuracy of accepted / known-active accuracy:
+    esn      64.4 /  27.2 /  26.6 /  91.2 /  83.0
+    lda_td   68.9 /  50.9 /  48.3 /  79.4 /  79.2
+    unknown grip fire reservoir - LDA-TD: -21.6 pts, reservoir lower for 10/10, p = 0.002

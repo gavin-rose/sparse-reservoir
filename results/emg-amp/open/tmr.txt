@@ -1,0 +1,4 @@
+amputee rejection, tmr (6 subjects, 50 s); movements per subject 24, 16 known
+  code check (ungated accuracy, all classes) minus stored: reservoir +0.00 pts, LDA-TD +0.00 pts  OK
+  held-out movement AUROC: reservoir 0.842  LDA-TD 0.748  diff +0.093, reservoir better 6/6, Wilcoxon p = 0.031 -> RESERVOIR BETTER
+  per subject (reservoir / LDA-TD): 1: 0.858/0.724  2: 0.873/0.784  3: 0.791/0.723  4: 0.867/0.782  7: 0.797/0.647  10: 0.865/0.830

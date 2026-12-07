@@ -2,3 +2,4 @@ numpy
 scipy
 h5py
 matplotlib
+torch  # only for hyser/nn.py and nn2.py

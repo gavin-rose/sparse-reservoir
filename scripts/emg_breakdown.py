@@ -47,7 +47,7 @@ def preds(args):
         mu0, S0 = A.lda_stats((Xa - mu) / sd, y_tr, ncls)
         sc = E.LDA(mu0, S0, g).scores((F - mu) / sd)
         out[fam] = A.vote_seq(sc.argmax(1), K)[idx]
-    # reservoir (locked structure, day-1 normalisation, ridge from the choice)
+    # reservoir (locked structure, day-1 normalization, ridge from the choice)
     norm, lam, rc, K = choice["W|esn"]
     U = A.frames(v["x"], v["FR"])
     nin = U.shape[1]

@@ -17,7 +17,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 os.chdir(ROOT)                                    # emg_amputee reads results/emg/stream-choice.json
 import emg_amputee as A  # noqa: E402
@@ -114,7 +114,7 @@ def subject(p):
         frs = [(S[k]["dec"] // S[k]["FR"]) - 1 for k in keys]
         X = dict(zip(keys, A.esn_run(esn, [Un[k] for k in keys], frs)))
         Z = {k: np.c_[np.ones(len(fr)), Un[k][fr], X[k]].astype(np.float64) for k, fr in zip(keys, frs)}
-        # calibration-period normalisation only where calibration exists (as for LDA)
+        # calibration-period normalization only where calibration exists (as for LDA)
         scens = SCENS if norm == "day1" else [s for s in SCENS if s[2]]
         out[("esn", norm)] = A.ridge_family(S, Z, ncls, scens, A.ESN_RECAL, A.RIDGE)
         out[("readout_u", norm)] = A.ridge_family(S, {k: z[:, :1 + nin] for k, z in Z.items()}, ncls, scens, A.ESN_RECAL, A.RIDGE)

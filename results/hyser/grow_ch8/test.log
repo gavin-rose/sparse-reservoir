@@ -1,0 +1,34 @@
+  subject 9 done (60 s)
+  subject 7 done (60 s)
+  subject 8 done (60 s)
+  subject 10 done (42 s)
+  subject 11 done (42 s)
+  subject 12 done (43 s)
+  subject 13 done (45 s)
+  subject 15 done (45 s)
+  subject 14 done (46 s)
+  subject 16 done (60 s)
+  subject 18 done (64 s)
+  subject 17 done (64 s)
+  subject 19 done (29 s)
+  subject 20 done (26 s)
+grow/open test, 8 electrodes, subjects 7-20 (239 s); incremental == batch, max relative error 2.4e-11
+  gestures available per subject: {7: 34, 8: 34, 9: 34, 10: 32, 11: 29, 12: 33, 13: 33, 14: 34, 15: 31, 16: 31, 17: 34, 18: 33, 19: 32, 20: 34}
+  score choice (from dev, 16 electrodes): {'esn': 'dist', 'lda_td': 'dist'}
+  part 2 (unknown gestures), AUROC / fire rate at 90% known accepted / accuracy of accepted known:
+    esn     known-only acc 84.7  max 0.721/70%/89.7  margin 0.766/68%/89.7  dist* 0.849/48%/89.3
+    lda_td  known-only acc 79.3  max 0.642/79%/84.0  margin 0.638/80%/83.8  dist* 0.752/65%/80.3
+    PRIMARY AUROC reservoir - LDA-TD: +0.097, reservoir better for 13/14, Wilcoxon p = 0.00024
+  part 1 (grow on day 2), accuracy % new / base / base before / all, update ms:
+    t=1s esn     new  14.4  base  84.3  before  84.7  all  65.8  upd 16.9 ms  (16 decisions per new gesture)
+    t=1s lda_td  new  46.0  base  77.9  before  79.7  all  69.4  upd 0.2 ms  (16 decisions per new gesture)
+    t=1s new-gesture accuracy reservoir - LDA-TD: -31.6 pts, better for 0/14, Wilcoxon p = 0.00012
+    t=2s esn     new  54.7  base  83.9  before  84.7  all  76.1  upd 17.4 ms  (36 decisions per new gesture)
+    t=2s lda_td  new  64.4  base  77.4  before  79.7  all  73.9  upd 0.2 ms  (36 decisions per new gesture)
+    t=2s new-gesture accuracy reservoir - LDA-TD: -9.6 pts, better for 0/14, Wilcoxon p = 0.00012
+    t=4s esn     new  78.4  base  83.3  before  84.7  all  82.0  upd 17.9 ms  (76 decisions per new gesture)
+    t=4s lda_td  new  76.0  base  76.7  before  79.7  all  76.5  upd 0.2 ms  (76 decisions per new gesture)
+    t=4s new-gesture accuracy reservoir - LDA-TD: +2.3 pts, better for 12/14, Wilcoxon p = 0.03   <- PRIMARY
+    curve esn     (after each added gesture): 84.4 84.2 84.2 84.0 83.5
+    curve lda_td  (after each added gesture): 79.3 79.0 78.9 78.6 78.0
+    reference D2c, all 34 trained on day 1: reservoir 82.9  LDA-TD 76.3

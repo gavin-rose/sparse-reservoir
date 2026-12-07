@@ -1,0 +1,20 @@
+  subject 8 done (41 s)
+  subject 7 done (42 s)
+  subject 9 done (42 s)
+  subject 11 done (38 s)
+  subject 10 done (39 s)
+  subject 12 done (39 s)
+  subject 13 done (37 s)
+  subject 15 done (39 s)
+  subject 14 done (40 s)
+  subject 16 done (26 s)
+  subject 18 done (34 s)
+  subject 17 done (35 s)
+  subject 19 done (18 s)
+  subject 20 done (14 s)
+free finger movement (test), 64 electrodes, subjects 7-20 (169 s); random-task decisions per subject ~2490, active 79%
+  esn     AUROC 0.973 (active 0.978, ratio 0.915) | fixed ratio cut: known accepted 89.0%, random fires 27.5% (active 25.9%), accepted accuracy 97.0% (all known 90.9%)
+  lda_td  AUROC 0.874 (active 0.902, ratio 0.895) | fixed ratio cut: known accepted 91.2%, random fires 44.2% (active 42.4%), accepted accuracy 93.8% (all known 89.3%)
+  PRIMARY AUROC: reservoir - LDA-TD +0.099, reservoir better for 13/14, Wilcoxon p = 0.00024
+  AUROC active only: reservoir - LDA-TD +0.075, reservoir better for 14/14, Wilcoxon p = 0.00012
+  active random fire: reservoir - LDA-TD -16.466, reservoir better for 14/14, Wilcoxon p = 0.00012

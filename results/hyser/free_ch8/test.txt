@@ -1,0 +1,6 @@
+free finger movement (test), 8 electrodes, subjects 7-20 (129 s); random-task decisions per subject ~2490, active 79%
+  esn     AUROC 0.915 (active 0.914, ratio 0.857) | fixed ratio cut: known accepted 81.6%, random fires 29.6% (active 30.3%), accepted accuracy 93.1% (all known 83.6%)
+  lda_td  AUROC 0.808 (active 0.821, ratio 0.781) | fixed ratio cut: known accepted 92.3%, random fires 77.3% (active 75.9%), accepted accuracy 79.3% (all known 75.7%)
+  PRIMARY AUROC: reservoir - LDA-TD +0.107, reservoir better for 14/14, Wilcoxon p = 0.00012
+  AUROC active only: reservoir - LDA-TD +0.093, reservoir better for 14/14, Wilcoxon p = 0.00012
+  active random fire: reservoir - LDA-TD -45.584, reservoir better for 14/14, Wilcoxon p = 0.00012

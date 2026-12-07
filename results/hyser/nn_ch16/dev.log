@@ -1,0 +1,29 @@
+  subject 1 done (638 s)
+  subject 3 done (643 s)
+  subject 2 done (644 s)
+  subject 4 done (641 s)
+  subject 5 done (639 s)
+  subject 6 done (640 s)
+nn dev (16 electrodes, subjects 1-6, 1285 s): best D2c per configuration (mean over 3 seeds):
+  [ 0] {'ch': 32, 'rf': '210ms', 'drop': 0.0, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 84.0  (day1, ridge 0.001, ('pool', 10), K 5); train 2 s; MACs/decision 93k; params 79,450
+  [ 1] {'ch': 32, 'rf': '210ms', 'drop': 0.0, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 85.3  (day1, ridge 0.001, ('pool', 10), K 5); train 7 s; MACs/decision 93k; params 79,450
+  [ 2] {'ch': 32, 'rf': '210ms', 'drop': 0.3, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 84.3  (day1, ridge 0.001, ('pool', 10), K 5); train 2 s; MACs/decision 93k; params 79,450
+  [ 3] {'ch': 32, 'rf': '210ms', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 85.7  (day1, ridge 0.001, ('calib',), K 5); train 7 s; MACs/decision 93k; params 79,450
+  [ 4] {'ch': 32, 'rf': '1s', 'drop': 0.0, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 83.2  (calib, ridge 0.01, ('pool', 10), K 5); train 3 s; MACs/decision 124k; params 85,658
+  [ 5] {'ch': 32, 'rf': '1s', 'drop': 0.0, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 83.4  (calib, ridge 0.1, ('pool', 10), K 3); train 8 s; MACs/decision 124k; params 85,658
+  [ 6] {'ch': 32, 'rf': '1s', 'drop': 0.3, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 83.3  (calib, ridge 0.01, ('pool', 10), K 5); train 3 s; MACs/decision 124k; params 85,658
+  [ 7] {'ch': 32, 'rf': '1s', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 83.9  (calib, ridge 0.1, ('pool', 10), K 3); train 9 s; MACs/decision 124k; params 85,658
+  [ 8] {'ch': 64, 'rf': '210ms', 'drop': 0.0, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 85.7  (calib, ridge 0.001, ('pool', 10), K 5); train 3 s; MACs/decision 279k; params 142,298
+  [ 9] {'ch': 64, 'rf': '210ms', 'drop': 0.0, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 85.7  (calib, ridge 0.01, ('pool', 10), K 5); train 9 s; MACs/decision 279k; params 142,298
+  [10] {'ch': 64, 'rf': '210ms', 'drop': 0.3, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 86.2  (calib, ridge 0.001, ('pool', 10), K 5); train 3 s; MACs/decision 279k; params 142,298
+  [11] {'ch': 64, 'rf': '210ms', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 86.2  (calib, ridge 0.001, ('calib',), K 5); train 9 s; MACs/decision 279k; params 142,298
+  [12] {'ch': 64, 'rf': '1s', 'drop': 0.0, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 84.1  (calib, ridge 0.01, ('pool', 10), K 3); train 4 s; MACs/decision 402k; params 167,002
+  [13] {'ch': 64, 'rf': '1s', 'drop': 0.0, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 83.7  (calib, ridge 0.1, ('pool', 10), K 3); train 11 s; MACs/decision 402k; params 167,002
+  [14] {'ch': 64, 'rf': '1s', 'drop': 0.3, 'epochs': 20, 'lr': 0.001, 'wd': 0.0001}  D2c 84.9  (calib, ridge 0.1, ('pool', 10), K 3); train 4 s; MACs/decision 402k; params 167,002
+  [15] {'ch': 64, 'rf': '1s', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 84.6  (calib, ridge 0.01, ('calib',), K 3); train 12 s; MACs/decision 402k; params 167,002
+  [16] {'ch': 64, 'rf': '1s', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.001}  D2c 84.9  (calib, ridge 0.01, ('calib',), K 3); train 12 s; MACs/decision 402k; params 167,002
+  [17] {'ch': 64, 'rf': '1s', 'drop': 0.3, 'epochs': 60, 'lr': 0.0003, 'wd': 0.0001}  D2c 83.9  (calib, ridge 0.01, ('calib',), K 3); train 12 s; MACs/decision 402k; params 167,002
+  [18] {'ch': 64, 'rf': '1s', 'drop': 0.5, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}  D2c 85.1  (calib, ridge 0.01, ('calib',), K 3); train 12 s; MACs/decision 402k; params 167,002
+  [19] {'ch': 64, 'rf': '1s', 'drop': 0.3, 'epochs': 120, 'lr': 0.001, 'wd': 0.0001}  D2c 84.4  (calib, ridge 0.01, ('calib',), K 3); train 24 s; MACs/decision 402k; params 167,002
+  chosen: {'cfg_index': 11, 'cfg': {'ch': 64, 'rf': '210ms', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001}, 'norm': 'calib', 'ridge': 0.001, 'recal': ['calib'], 'K': 5, 'dev_D2c': 0.8623266695567106}
+  reference (dev, locked): reservoir D2c 91.3, LDA-TD 88.3

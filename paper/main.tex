@@ -15,9 +15,9 @@
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{When does reservoir computing help myoelectric control?\\
-\large Gains concentrate in sparse-electrode, cross-day gesture decoding}
+\large Sparse-electrode, cross-day gesture decoding and rejection of untrained movement}
 \author{Gavin Rose\\ Independent researcher\\ \href{mailto:gavin.rose@debugr.net}{\texttt{gavin.rose@debugr.net}}}
-\date{\todo{date of posting}}
+\date{December 7, 2026}
 
 \begin{document}
 \maketitle
@@ -36,9 +36,18 @@ electrodes but $+4.5$ to $+6.6$ points with 8--16 electrodes, across six electro
 better for 13--14 of 14 test subjects in every sparse layout. Five control models (random nonlinear features on
 the LDA features, on lagged LDA features, or on lagged raw inputs, and the reservoir without recurrence) all
 fell 6--18 points short, indicating that the gain depends on the reservoir's dynamics rather than on added
-capacity or history. For continuous finger-force regression, the reservoir also beat standard decoders, but
-most of that gain was reproduced by random features on a lagged-envelope (Wiener) input. Every
-protocol change, failed condition and limitation is reported. Reservoirs are most useful exactly where
+capacity or history. A small convolutional network trained by backpropagation on the same per-user data, with the
+same readout and less compute, was 4--5 points less accurate (0/14 and 1/14 subjects better), and fine-tuning all
+its weights on the new day did not close the gap. For continuous finger-force regression, the reservoir also beat standard decoders, but
+most of that gain was reproduced by random features on a lagged-envelope (Wiener) input. The same closed-form
+readout adds a new gesture from a single 4\,s hold without stored data (84.6\% vs 80.2\% on new gestures,
+12/14). The reservoir was also better at recognizing movement it was never trained on: held-out gestures were
+separated from known ones with AUROC 0.896 vs 0.768 on Hyser (14/14) and, in a test fixed in advance,
+0.789 vs 0.652 on GRABMyo (33/33, $p = 2\times10^{-10}$); free finger movement with 0.946 vs 0.858 (14/14).
+This rejection advantage also depended on the recurrent dynamics (every control was lower), held in amputees
+across reinnervation surgery data (TMR, 0.842 vs 0.748, 6/6), and was unchanged in a 300-unit reservoir whose
+running sums fit in about 200\,KB, small enough to learn on a microcontroller, at a cost of about 3 accuracy points.
+Every protocol change, failed condition and limitation is reported. Reservoirs are most useful exactly where
 prostheses operate: few electrodes and a new day.
 \end{abstract}
 
@@ -70,16 +79,21 @@ findings are:
   (8--16), and shrinks to a tie with dense arrays (64 electrodes), within a single dataset where only the
   electrode count changes.
   \item The gain survives five control models that add nonlinear capacity and explicit history to LDA's features
-  or to the reservoir's own inputs, so it depends on the reservoir's recurrent dynamics.
+  or to the reservoir's own inputs, so it depends on the reservoir's recurrent dynamics. A small trained network
+  with the same readout, data and compute budget does not reproduce it either.
   \item For continuous force regression, most of the gain over standard decoders can be reproduced by random
   nonlinear features on a lagged-envelope input; the reservoir-specific part is small.
+  \item The closed-form readout adds a gesture from one short hold, with no stored recordings and a result
+  identical to retraining, and the new gesture is decoded more accurately than with LDA.
+  \item The reservoir separates movement it was never trained on (held-out gestures, free finger movement)
+  from trained gestures much better than LDA, on two datasets and at every electrode count tested.
 \end{enumerate}
 
 \section{Methods}
 
 \subsection{Datasets}
 
-Table~\ref{tab:data} summarises the five datasets. All are public; DB3 and TMR data are used under their
+Table~\ref{tab:data} summarizes the five datasets. All are public; DB3 and TMR data are used under their
 providers' terms, and only derived results are reported.
 
 \begin{table}[h]
@@ -98,6 +112,7 @@ TMR \citep{simon2023,kuiken_tmr_data} & 6 amputees & 32 bipolar & 25 & 2 (pre/po
 DELTA \citep{didomenico2024,delta_data} & 7 & 64 (dry) & 7 & 6 & 2000\,Hz & 10 reps $\times$ 2\,s, cumulative \\
 Hyser PR \citep{jiang2021} & 20 & 256 HD (subsampled) & 34 & 2 & 2048\,Hz & 2 reps $\times$ 4\,s hold \\
 Hyser 1DOF \citep{jiang2021} & 20 & 256 HD (subsampled) & force & 2 & 2048\,Hz & 5 fingers $\times$ 3 $\times$ 25\,s \\
+Hyser random \citep{jiang2021} & 20 & 256 HD (subsampled) & free & 2 (day 2 used) & 2048\,Hz & 5 $\times$ 25\,s free finger movement \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -121,7 +136,7 @@ Majority voting over the last $K \in \{1,3,5\}$ decisions is a tuned option for 
 
 \paragraph{LDA baselines.} LDA-TD uses the four Hudgins TD features per channel over a 200\,ms window
 \citep{hudgins1993}; LDA-TDAR adds 4th-order autoregressive coefficients \citep{englehart2003}. The covariance
-is shrunk towards a scaled identity \citep{friedman1989}, with the shrinkage and the zero-crossing threshold
+is shrunk toward a scaled identity \citep{friedman1989}, with the shrinkage and the zero-crossing threshold
 tuned.
 
 \paragraph{Reservoir.} Each channel contributes two inputs per 10\,ms frame: the log mean absolute value and
@@ -133,7 +148,7 @@ where $W$ is 10\% dense with spectral radius 0.5, and per-unit leak rates $\math
 0.01 and 0.3, giving time constants from about 30\,ms to 1\,s. Input weights are uniform with scale
 $\sqrt{32/n_\mathrm{in}}$, so each unit receives the same drive regardless of channel count. This structure was
 chosen once, on the GRABMyo tuning subjects, and \emph{locked} for every other dataset (DELTA and TMR follow-ups
-that retuned it are labelled as such). A ridge readout maps $[1, \mathbf{u}_t, \mathbf{x}_t]$ to one-hot
+that retuned it are labeled as such). A ridge readout maps $[1, \mathbf{u}_t, \mathbf{x}_t]$ to one-hot
 classes; the decision is the argmax.
 
 \paragraph{Recalibration.} Each family has an equivalent menu, tuned on tuning data only. For the reservoir,
@@ -143,7 +158,7 @@ pooled recalibration solves
 \end{equation}
 where $G = Z^\top Z$ and $B = Z^\top Y$ are readout statistics and $w$ is set so that the calibration data count
 $\alpha$ times as much as the same number of training repetitions. Alternatives are a refit on the calibration
-data alone, a bias correction, and a refit shrunk towards the trained readout. LDA has the matching options: the
+data alone, a bias correction, and a refit shrunk toward the trained readout. LDA has the matching options: the
 calibration data alone, pooled statistics at weight $\alpha$, or adapted means and covariance. Both families may
 also z-score their inputs using the calibration data (per-day rescaling).
 
@@ -181,7 +196,7 @@ protocol \citep{didomenico2024}.
 repetition 1 $\to$ 2. The bar for a win was a mean gain of at least 3 points over the stronger LDA family (chosen
 on tuning subjects), the reservoir better for at least 10 of 14 test subjects, and $p < 0.05$.
 
-\paragraph{Control models.} To separate the reservoir's dynamics from capacity and history, five
+\paragraph{Control models.}\label{sec:methods-controls} To separate the reservoir's dynamics from capacity and history, five
 controls were built, each with the same ridge readout, recalibration menu and 1000 random tanh units generated with the
 reservoir's input-scaling rule \citep{rahimi2007}: (i) the reservoir without recurrence or leak (current frame
 only); (ii) the reservoir's frame inputs at 9 lags over 0--400\,ms plus random features; (iii) LDA's TD features
@@ -189,6 +204,50 @@ plus random features; (iv) TD features at 5 lags over 0--400\,ms with a linear r
 random features. The reading rule, fixed before running, was: a control within 1 point of the reservoir means the
 gain is capacity or history; a gap of at least 3 points, for at least 10 of 14 subjects, means the dynamics
 claim stands.
+
+\paragraph{Adding gestures and rejecting unknown movement.} Both analyses reuse each dataset's locked cross-day
+models unchanged (Hyser: the D2c settings of each layout; GRABMyo: its locked stream settings) with votes off for
+rejection. The readout is kept as running sums ($G$, $B$ for the reservoir; class sums and pooled scatter for LDA), so
+a gesture is added by adding its rows and re-solving, with no stored recordings. Per subject, three seeded splits
+divide the gestures into known and unknown (Hyser: 24 and 7--10; GRABMyo: 11 plus rest, and 5); normalization uses
+known classes only. \emph{Adding:} the 24 known gestures are trained on day 1 and recalibrated on day 2; each new
+gesture is then added from the first $t \in \{1, 2, 4\}$\,s of its single day-2 calibration trial, with no day-1
+data. \emph{Rejection:} the test stream on the new day contains all gestures, and each decision gets a ``known''
+score: the Mahalanobis distance from the model's output to the nearest known class (for the reservoir, in readout
+output space with the pooled covariance of training outputs; for LDA, with its own covariance). The score type was
+chosen on Hyser tuning subjects from three candidates (maximum output, top-two margin, distance) and was the
+distance for both families. The primary metric is the AUROC separating known from unknown decisions (on GRABMyo,
+known \emph{movement} decisions; rest excluded). For free movement, the models are trained on all gestures and the
+unknown input is the Hyser random-task recordings of day 2, interleaved in the test stream. A threshold a device
+could set itself was studied separately (Section~\ref{sec:threshold}).
+Three follow-ups used the same code. \emph{Controls:} the five control models above, each with its own locked
+cross-day settings, went through the same readout and distance score (Hyser, 8 and 16 electrodes; reading rule fixed
+before running: a gap of at least 0.02 AUROC for at least 10 of 14 subjects). \emph{Amputees:} held-out movements
+were rejected within a session on DB3 (11 amputees, 2/3 of the movements known, rest always known) and TMR (6 amputees,
+16 of 24 movements known, pre- and post-surgery sessions averaged), with the paper's locked settings and AUROC over
+movement decisions; the cross-surgery TMR scenario was left out because LDA's locked recalibration there has no
+running-sum form. \emph{Short holds:} because the slowest units have time constants near 1\,s, the state during the
+first second of a new gesture still reflects the previous one. As a fix, the reservoir was run from a zero state over
+the demonstration only (a second state vector started when ``teach'' is pressed); the live stream was unchanged.
+
+\paragraph{Smaller reservoirs.} To test whether a reservoir small enough to learn on a microcontroller keeps the
+gains, the Hyser cross-day and rejection analyses were rerun with $N \in \{100, 200, 300, 500, 1000\}$ units and
+every other setting locked; only the ridge was re-chosen per size and layout on tuning subjects, and each size used
+three reservoir draws. On-device learning needs the running sum $G$, a $(N + 33)^2$ matrix (about 2\,MB as a half
+matrix in single precision at $N = 1000$), which exceeds the on-chip memory of common microcontrollers.
+
+\paragraph{Trained-network baseline.} To test whether learned features would do better than the reservoir's
+fixed random ones, a causal temporal convolutional network (dilated 1-D convolutions over the same 10\,ms frame
+inputs, ending in 1000 tanh units) was trained per subject by backpropagation on the same day-1 data, with
+cross-entropy over the training gestures. Its 1000 units then replaced the reservoir state in exactly the same
+readout, recalibration, add-a-gesture and rejection code, on the same streams and decision frames. Its receptive
+field (210\,ms or 1\,s) covered the reservoir's time constants, and every configuration used fewer multiply-adds
+per decision than the reservoir. Twenty configurations (width, receptive field, dropout, epochs, learning rate,
+weight decay) were compared on the Hyser tuning subjects at 16 electrodes, jointly with the readout options, and the
+chosen one was reused at 8 electrodes; each test subject's results are averaged over three initializations. A
+second variant fine-tuned all of the network's weights on the day-2 calibration repetition instead (settings chosen
+on tuning subjects). The win rule was fixed in advance: a difference of at least 2 points (or 0.02 AUROC), in the
+same direction for at least 10 of 14 subjects, with $p < 0.05$.
 
 \section{Results}
 
@@ -198,7 +257,7 @@ Table~\ref{tab:main} gives the primary results. On GRABMyo the reservoir met its
 held its accuracy on the third day, which again started from the day-1 model (81.3\% on day 2, 81.2\% on day 3,
 against LDA-TD's 78.8\% and 77.8\%), and also led
 within a day (85.5\% vs 82.2\%). The readout on the reservoir's inputs alone reached only 53.5\%, so the reservoir
-state does the work. The other datasets were mixed. On DB3 (a single session), overall accuracy favoured the
+state does the work. The other datasets were mixed. On DB3 (a single session), overall accuracy favored the
 reservoir mostly because of how each model handled rest; at a matched operating point capping rest
 false-activation at 10\% on validation data, the reservoir decoded 42.4\% of movements correctly against 25.6\% for
 LDA-TD, at similar test false-activation (9.3\% vs 8.0\%). Because DB3 has a single session and this analysis was
@@ -293,6 +352,39 @@ are individual subjects. Every control uses a ridge readout with the reservoir's
 \label{fig:controls}
 \end{figure}
 
+\subsection{A trained network does not reproduce the gain}
+
+The chosen network (64 channels, 210\,ms receptive field; 142k parameters and 41\% of the reservoir's multiply-adds
+per decision) was clearly less accurate than the reservoir on the new day, and about level with LDA
+(Table~\ref{tab:nn}). Fine-tuning all of its weights on the calibration repetition (about 1.5\,s on a laptop CPU)
+made it worse than keeping it frozen with the closed-form readout. Its rejection of untrained movement was also
+weaker: between LDA and the reservoir for held-out gestures, and at or below LDA for free finger movement. The
+result varied little between initializations (0.9 points). The tuning subjects showed the same ordering (best of 20
+configurations 86.2\%, reservoir 91.3\%, LDA-TD 88.3\%).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Trained-network baseline on Hyser, test subjects 7--20. ``Frozen'' uses the reservoir's readout and
+recalibration code on the network's features; ``fine-tuned'' retrains all weights on the calibration repetition.
+Every comparison favored the reservoir with $p < 0.001$.}
+\label{tab:nn}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Electrodes & Measure & Network & Reservoir & LDA-TD & Network better \\
+\midrule
+16 & new-day accuracy, frozen & 83.1 & 87.7 & 82.7 & 0/14 \\
+16 & new-day accuracy, fine-tuned & 81.5 & 87.7 & 82.7 & 0/14 \\
+16 & AUROC, held-out gestures & 0.804 & 0.896 & 0.768 & 0/14 \\
+16 & AUROC, free movement & 0.826 & 0.946 & 0.858 & 0/14 \\
+8 & new-day accuracy, frozen & 78.7 & 82.9 & 76.3 & 1/14 \\
+8 & new-day accuracy, fine-tuned & 74.3 & 82.9 & 76.3 & 1/14 \\
+8 & AUROC, held-out gestures & 0.772 & 0.849 & 0.752 & 1/14 \\
+8 & AUROC, free movement & 0.793 & 0.915 & 0.808 & 0/14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Continuous finger force: mostly nonlinearity on history}
 
 The Hyser analysis was repeated for continuous regression of the task finger's force (1DOF subset, 16 electrodes,
@@ -309,9 +401,161 @@ one convenient way to provide it.
 \centering
 \includegraphics[width=\linewidth]{figs/force.pdf}
 \caption{Finger-force regression on Hyser with 16 electrodes, 14 test subjects. The control with random features
-on the Wiener filter's lagged envelopes (grey) recovers most of the reservoir's gain.}
+on the Wiener filter's lagged envelopes (gray) recovers most of the reservoir's gain.}
 \label{fig:force}
 \end{figure}
+
+\subsection{A reservoir small enough to learn on a microcontroller}
+
+The reservoir in the main analyses already runs on a microcontroller-class processor: about 13 million
+multiply-adds per second and 0.5--0.9\,MB of weights at 16 electrodes. Learning on the device is the limit, because
+the running sum $G$ takes about 2\,MB. With 300 units, $G$ takes about 200\,KB, and the reservoir still beat LDA-TD
+on all three measures at both sparse electrode counts (Table~\ref{tab:small}): new-day accuracy by 2.1 points at 16
+electrodes (10/14, $p = 0.035$) and 3.9 at 8 (13/14, $p < 0.001$), and rejection by about 0.1 AUROC (13--14/14).
+Against 1000 units it lost 2.9 accuracy points at both counts (0/14 better), while rejection was unchanged. Even
+with 100 units, rejection stayed well ahead of LDA-TD, although accuracy fell to LDA-TD's level. A full refit at 300
+units took 0.5\,ms on a laptop CPU.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Reservoir size (Hyser, test subjects 7--20, means over three reservoir draws). Accuracy: cross-day,
+recalibrated (\%); AUROC for held-out gestures / free movement. $G$: running sum as a half matrix in single
+precision.}
+\label{tab:small}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{16 electrodes} & \multicolumn{2}{c}{8 electrodes} \\
+Units & $G$ & Accuracy & AUROC & Accuracy & AUROC \\
+\midrule
+100 & 27--35\,KB & 80.9 & 0.874 / 0.938 & 75.3 & 0.837 / 0.894 \\
+200 & 92--106\,KB & 84.3 & 0.888 / 0.946 & 78.9 & 0.848 / 0.913 \\
+300 & 197--217\,KB & \textbf{84.8} & \textbf{0.893 / 0.949} & \textbf{80.1} & \textbf{0.844 / 0.914} \\
+500 & 523--556\,KB & 86.5 & 0.896 / 0.949 & 81.8 & 0.846 / 0.916 \\
+1000 & 2.0\,MB & 87.6 & 0.895 / 0.946 & 83.1 & 0.848 / 0.914 \\
+LDA-TD & & 82.7 & 0.768 / 0.858 & 76.3 & 0.752 / 0.808 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Adding a gesture from one hold}
+
+With the full 4\,s hold of a single day-2 trial, new gestures were decoded at 84.6\% by the reservoir against 80.2\%
+by LDA-TD (16 electrodes; 12/14, $p = 0.001$; Table~\ref{tab:grow}). Previously learned gestures barely changed
+(89.3\% to 88.0\% for the reservoir, 85.1\% to 83.3\% for LDA-TD), and overall accuracy (87.1\%) was close to that of
+a model trained on all gestures from day 1 (87.7\%). The incremental readout equaled a batch refit to a relative
+error below $10^{-10}$; an update took about 20\,ms on a laptop CPU. With only the first 1--2\,s of the trial the
+reservoir did much worse than LDA (20.3\% vs 48.6\% at 1\,s, 0/14). Reweighting the new gesture's rows to the weight
+of a known gesture (exploratory) recovered part of this (33.1\% vs 49.0\% at 1\,s; 71.2\% vs 70.3\% at 2\,s).
+Running the reservoir from a zero state over the demonstration (exploratory, same subjects) added about 10 points at
+1\,s at every electrode count (16 electrodes: 42.9\% vs LDA-TD 49.0\%; 64: 55.8\% vs 50.3\%, 10/14) and made the
+2\,s hold a win at 16 electrodes (74.8\% vs 70.3\%, 10/14, $p = 0.025$) and a tie at 8 (64.2\% vs 64.8\%).
+Skipping the first 0.25--0.5\,s of the hold did not help either family. Carry-over from the previous movement thus
+explains part of the short-hold deficit; with 8--16 electrodes a 1\,s hold remains too short for the reservoir.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Adding gestures on a new day from the first $t$ seconds of one trial each (Hyser, test subjects 7--20;
+accuracy on the added gestures). Settings were the locked cross-day ones.}
+\label{tab:grow}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Electrodes, $t$ & Reservoir & LDA-TD & Gain & Better & $p$ \\
+\midrule
+16, 4\,s & 84.6 & 80.2 & +4.3 & 12/14 & 0.001 \\
+16, 2\,s & 65.1 & 68.8 & $-3.7$ & 3/14 & 0.04 \\
+16, 1\,s & 20.3 & 48.6 & $-28.3$ & 0/14 & $1.2\times10^{-4}$ \\
+8, 4\,s & 78.4 & 76.0 & +2.3 & 12/14 & 0.03 \\
+64, 4\,s & 87.9 & 86.9 & +1.0 & 10/14 & 0.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rejecting movement the decoder was not trained on}
+
+On Hyser, gestures held out of training were separated from known gestures with an AUROC of 0.896 by the reservoir
+against 0.768 by LDA-TD (16 electrodes, 14/14, $p = 1.2\times10^{-4}$), and the gap held at 8 (0.849 vs 0.752,
+13/14) and 64 electrodes (0.930 vs 0.749, 14/14). This was then tested on GRABMyo with every setting fixed in advance
+and a win condition of at least 24 of 33 subjects: the reservoir reached 0.789 against 0.652, higher for all 33
+($p = 2.3\times10^{-10}$; Figure~\ref{fig:rejection}a). At a threshold accepting 90\% of known decisions, unknown
+gestures produced a decision 35\% of the time with the reservoir against 63\% with LDA-TD on Hyser, and 57\% against
+74\% on GRABMyo. The reservoir's advantage came mostly from the distance score; with the maximum output or the
+margin it was smaller (Hyser: 0.787 and 0.819 against 0.702 and 0.700).
+
+Free finger movement, with the decoder trained on all 34 gestures, was easier to reject than held-out gestures,
+and the advantage held: AUROC 0.946 against 0.858 at 16 electrodes (14/14), 0.915 against 0.808 at 8 (14/14), and
+0.973 against 0.874 at 64 (13/14). Restricted to moments of active finger force, the reservoir was ahead for all
+14 subjects at every electrode count (16 electrodes: 0.949 against 0.874).
+
+The rejection advantage depended on the recurrent dynamics (Table~\ref{tab:rejctrl}). Every control was lower
+than the reservoir on both tasks and at both sparse electrode counts, for 11--14 of 14 subjects (all
+$p \le 0.017$). Without recurrence, rejection fell close to chance (0.55--0.63). The closest control, TD features at
+five lags with random features, closed most of the gap to LDA-TD but stayed 0.023--0.040 below the reservoir.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Rejection AUROC of the control models, each through the reservoir's readout and distance score
+(Hyser, test subjects 7--20). Controls (v)--(i) of Section~\ref{sec:methods-controls}, left to right (RF: 1000 random tanh features). El.: electrodes; Gestures: held-out gestures; Free: free finger movement.}
+\label{tab:rejctrl}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+El. & Unknown & Reservoir & TD lag+RF & TD lag & TD+RF & Lag+RF & No recur. & LDA-TD \\
+\midrule
+16 & Gestures & \textbf{0.896} & 0.860 & 0.843 & 0.816 & 0.778 & 0.583 & 0.768 \\
+16 & Free & \textbf{0.946} & 0.922 & 0.916 & 0.880 & 0.842 & 0.630 & 0.858 \\
+8 & Gestures & \textbf{0.849} & 0.825 & 0.810 & 0.776 & 0.737 & 0.553 & 0.752 \\
+8 & Free & \textbf{0.915} & 0.876 & 0.873 & 0.819 & 0.794 & 0.589 & 0.808 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In amputees the result depended on how well the known movements were decoded. On TMR (within session), the reservoir
+separated held-out movements with an AUROC of 0.842 against 0.748 (6/6, $p = 0.031$), a gap similar to that in
+able-bodied subjects. On DB3, where within-session accuracy is low for every model, both were near chance (0.562
+against 0.515; 7/11, $p = 0.042$), which did not meet the rule of 9 of 11.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/rejection.pdf}
+\caption{Rejecting movement the decoder was not trained on, on a new day. (a) AUROC separating known gestures from
+held-out gestures (Hyser; GRABMyo, fixed in advance) and from free finger movement (Hyser), per test subject.
+(b) Mean AUROC on Hyser by electrode count.}
+\label{fig:rejection}
+\end{figure}
+
+\subsection{A threshold a device can set itself}\label{sec:threshold}
+
+These analyses were exploratory and reuse test subjects already scored. Thresholds set from the out-of-fold
+calibration trial or from held-out day-1 trials did not transfer between datasets: every rule of that kind was too
+lenient on Hyser and too strict on GRABMyo, for both model families, because the later decisions of a day drift
+further from the calibration data in one dataset than in the other. Two rules with one constant each, fitted on the
+pooled tuning subjects of both datasets, reached the target on both (Table~\ref{tab:threshold}). The first uses the
+ratio of the distances to the nearest and second-nearest class, which cancels a common inflation of distances; the
+second scales the threshold by the running median of the last 200 decisions' distances. At the fixed ratio
+cut-off, free finger movement produced a decision 31\% of the time with the reservoir against 69\% with LDA-TD (16
+electrodes), although the reservoir then accepted fewer known decisions (86\% vs 92\%).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Thresholds set without test data (exploratory). Known decisions accepted / unknown gesture decisions
+accepted (\%); target 90\% accepted. Test subjects of both datasets; one constant per rule and family, fitted on
+pooled tuning subjects.}
+\label{tab:threshold}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& \multicolumn{2}{c}{Reservoir} & \multicolumn{2}{c}{LDA-TD} \\
+Rule & Hyser & GRABMyo & Hyser & GRABMyo \\
+\midrule
+Fixed ratio cut-off & 88 / 49 & 88 / 64 & 93 / 77 & 86 / 70 \\
+Running-median scaling & 89 / 58 & 89 / 70 & 94 / 78 & 90 / 79 \\
+Threshold set on test data (reference) & 90 / 35 & 90 / 57 & 90 / 63 & 90 / 74 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Discussion}
 
@@ -345,10 +589,30 @@ recalibration helps when the new day resembles the old one; it cannot replace re
 neither nonlinear capacity on LDA's features nor explicit history (lags up to 400\,ms) reproduces the gain. For
 continuous force the opposite held, which suggests a useful distinction: tasks needing smooth history are well
 served by any nonlinear model on lagged envelopes, while discrete gesture decoding under day-to-day shift benefits
-from the reservoir's recurrent dynamics specifically.
+from the reservoir's recurrent dynamics specifically. Learned features did not substitute for them: with a few
+minutes of one person's data, a trained convolutional network generalized to the new day no better than LDA,
+plausibly because its features fit day 1 closely, whereas the fixed reservoir has no features to overfit.
+
+\paragraph{Rejection of untrained movement.} A decoder that fires when the user scratches, reaches or makes an
+untrained gesture undermines trust in the prosthesis. LDA's discriminant is built to separate known classes, and
+its window features of an unfamiliar movement often land near some known class. The reservoir's output for an
+unfamiliar movement more often lands away from all trained classes, plausibly because its state reflects the
+temporal pattern of activation, which an untrained movement does not share with any trained gesture even when
+their window amplitudes overlap. The result held on two datasets, at three electrode counts and for both deliberate
+gestures and free movement. A trained network passed through the same readout and distance score rejected no
+better than LDA, so the property belongs to the reservoir's features rather than to the scoring method, and the
+controls tie it to the recurrent dynamics in particular: lagged window features with random features came closest but
+stayed consistently behind. It also held in amputees after reinnervation surgery, but not where the known movements
+themselves were poorly decoded (DB3), so rejection is only as good as the decoder's grip on the known classes. It remains a separability result: with a threshold the device sets itself, about half
+of held-out gestures and about a third of free movement still produce a decision, so rejection alone is not yet a
+safe reject option.
 
 \paragraph{Practicality.} The reservoir keeps LDA's deployment properties. Training and recalibration are a single
-ridge solve, and the update is a sparse matrix-vector product every 10\,ms.
+ridge solve, and the update is a sparse matrix-vector product every 10\,ms. Because the readout is a function of
+running sums, gestures can be added (or removed) at home without storing recordings, at the cost of asking the user
+for a hold of 2--4\,s with the teaching state started fresh. With 300 units the sums fit in about 200\,KB, so a
+microcontroller could recalibrate and learn new grips without a phone or computer, trading about 3 points of
+accuracy for that independence.
 
 \needspace{6\baselineskip}
 \paragraph{Limitations.}
@@ -356,7 +620,8 @@ ridge solve, and the update is a sparse matrix-vector product every 10\,ms.
   \item The Hyser sparse-electrode confirmation and all control analyses reuse the same 14 test subjects as the
   exploratory sweep; only the electrode layouts and models are new. An independent sparse-electrode, multi-day
   dataset is needed for a fully independent replication.
-  \item Most participants are able-bodied. The amputee datasets (DB3, TMR) are small, and their results are mixed.
+  \item Most participants are able-bodied. The amputee datasets (DB3, TMR) are small, and their results are mixed,
+  for accuracy and for rejection; rejection in amputees was tested within a session only.
   \item Trials were recorded separately and joined into streams, creating abrupt transitions; there are no dynamic
   movements or limb-position changes.
   \item LDA-TD stands in for commercial controllers, whose algorithms are proprietary and often include rest gating
@@ -365,6 +630,12 @@ ridge solve, and the update is a sparse matrix-vector product every 10\,ms.
   calibrations over weeks of use improves accuracy further was not tested; DELTA's cumulative protocol showed no clear trend, but
   was near ceiling.
   \item Results are offline. Online, closed-loop evaluation with users is the necessary next step.
+  \item The trained-network baseline was trained on each person's own data only. Networks pretrained on many
+  users, which is how large-scale EMG interfaces are built, were not tested; the protocol reserved that test for
+  the case where the per-user network matched or beat the reservoir.
+  \item The unknown movements are other hand gestures and free finger movement recorded in the lab, not
+  everyday activities such as reaching or lifting objects. Rejection thresholds were studied on test subjects
+  already scored, and only the GRABMyo rejection test was fixed in advance on unseen subjects.
   \item The protocols were recorded in a working log, not an external registry, so the claim that they preceded
   each test run rests on the author's record.
 \end{itemize}
@@ -382,18 +653,34 @@ ridge solve, and the update is a sparse matrix-vector product every 10\,ms.
   \item \textbf{Hyser gestures:} the 64-electrode primary did not meet its bar. The electrode sweep was exploratory;
   the four-layout confirmation and the reading rule for the controls were fixed before running. Because Hyser has no
   rest class, the zero-crossing threshold was set from the quietest 10\% of training windows.
+  \item \textbf{Adding and rejection:} the rejection score type was chosen on Hyser tuning subjects; subjects
+  missing a gesture in any session had that gesture excluded (decided before test subjects were loaded). The
+  reweighting of added gestures and all threshold rules were exploratory and run on test subjects already scored;
+  a first threshold rule chosen on Hyser alone failed on GRABMyo and is reported in the log. The GRABMyo rejection
+  test and the free-movement test were fixed before they were run.
+  \item \textbf{Rejection follow-ups:} the rejection controls, the amputee rejection test and the reservoir-size study
+  were specified before they were run; the short-hold fix was exploratory and run on test subjects already scored.
+  In the size study a code check (reproducing the stored results at 1000 units) failed at 8 electrodes on the first
+  run, because the stream with the free-movement recordings interleaved had been used for every measure; the fix was
+  made before any result was read and all sizes were rerun.
+  \item \textbf{Trained-network baseline:} implementation details left open by the protocol (residual connections,
+  training windows of 256 frames) were fixed before the tuning run. The chosen fine-tuning setting was at the edge of
+  its grid (largest learning rate and epoch count); the grid was not extended.
   \item \textbf{Hyser force:} a scoring bug (z-scored predictions compared with raw force) was found and fixed on
   tuning subjects. The ridge grid was then extended downward for all models, because the baselines selected its
-  smallest value. Test subjects were scored once afterwards. The force controls were added after the test.
+  smallest value. Test subjects were scored once afterward. The force controls were added after the test.
 \end{itemize}
 
 \section{Conclusion}
 
 A fixed echo state network with a closed-form, pooled recalibration improves on the clinical LDA standard for
 cross-day gesture decoding, by about 5--7 points with 8--16 electrodes, and the improvement depends on the network's
-recurrent dynamics rather than on added capacity or history. With dense electrode arrays the advantage largely
-disappears. These conditions, few electrodes and a new day, are those of everyday prosthesis use, which makes
-reservoirs a practical candidate for embedded myoelectric control, pending online evaluation with users.
+recurrent dynamics rather than on added capacity or history; a small network trained on the same data does not
+reproduce it. With dense electrode arrays the advantage largely disappears. The same model adds a gesture from one short hold without stored recordings, and it is
+consistently better than LDA at recognizing movement it was never trained on, an advantage that again depends on the
+recurrent dynamics and survives shrinking the reservoir to a size that can learn on a microcontroller. These conditions, few electrodes, a
+new day and movements outside the trained set, are those of everyday prosthesis use, which makes reservoirs a
+practical candidate for embedded myoelectric control, pending online evaluation with users.
 
 \section*{Data and code availability}
 All datasets are public (Table~\ref{tab:data}). Analysis code, locked settings, per-subject results and

@@ -1,0 +1,6 @@
+small reservoirs (dev), 16 electrodes, subjects 1-6 (149 s)
+  N  100: ridge 0.001 85.0  ridge 0.01 85.5  ridge 0.1 85.1  ridge 1 81.6  -> 0.01
+  N  200: ridge 0.001 87.4  ridge 0.01 88.0  ridge 0.1 88.0  ridge 1 85.4  -> 0.01
+  N  300: ridge 0.001 88.0  ridge 0.01 88.9  ridge 0.1 89.1  ridge 1 86.6  -> 0.1
+  N  500: ridge 0.001 89.1  ridge 0.01 90.2  ridge 0.1 90.2  ridge 1 88.2  -> 0.1
+  N 1000: ridge 0.001 89.7  ridge 0.01 91.1  ridge 0.1 91.1  ridge 1 89.7  -> 0.1

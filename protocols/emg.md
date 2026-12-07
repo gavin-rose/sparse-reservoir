@@ -1,7 +1,7 @@
 # EMG protocols and results log: GRABMyo, Ninapro DB3, TMR, DELTA
 
-Verbatim extract from the working log kept during the study. Each protocol section was written
-before the run it describes, and results were appended afterwards. The log was not registered
+Verbatim extract (spelling normalized to US English) from the working log kept during the study. Each protocol section was written
+before the run it describes, and results were appended afterward. The log was not registered
 externally, so its timing cannot be independently verified. Three sentences about separate
 software work in the same project (a real-time implementation) were removed; nothing else was edited.
 
@@ -83,9 +83,9 @@ lists Open Data Commons Attribution v1.0: either way, attribution is required.
     an equivalent set:
     - **LDA:** retrain on the calibration set alone; pool day 1 with the
       calibration set at weight α; or adapt the class means while shrinking
-      the covariance towards the old one.
+      the covariance toward the old one.
     - **Reservoir:** retrain the readout on the calibration set alone; a
-      prior-centred readout refit (ρ grid); or a bias-only correction.
+      prior-centered readout refit (ρ grid); or a bias-only correction.
 
 **Metric.** Accuracy per decision over the 17 classes. It is averaged within
 each subject, then across the 33 test subjects.
@@ -231,7 +231,7 @@ the 33 subjects (active gestures only in brackets):
   - the readout or classifier settings: reservoir ridge; LDA shrinkage and
     threshold c;
   - the recalibration option: calibration only, pool weight, adapt, bias or
-    prior-centred;
+    prior-centered;
   - per-day rescaling;
   - the vote length K.
   The grids are the same as for GRABMyo.
@@ -244,7 +244,7 @@ the 33 subjects (active gestures only in brackets):
 
 **1. Ninapro DB3: 11 transradial amputees, one session.**
 
-- **Licence.** None stated (cite Atzori et al., 2014). The data stays local,
+- **License.** None stated (cite Atzori et al., 2014). The data stays local,
   and only results are published.
 - **Data.**
   - Exercises E1 and E2: 40 movements plus rest, 41 classes, using the
@@ -265,7 +265,7 @@ the 33 subjects (active gestures only in brackets):
 **2. TMR (openICPSR 184165): 6 transradial amputees, before and after
 targeted muscle reinnervation surgery.**
 
-- **Licence.** openICPSR's terms (to be confirmed from the download page).
+- **License.** openICPSR's terms (to be confirmed from the download page).
   The data stays local.
 - **Data.** 25 classes (NoMotion = rest), 8 repetitions × 2 s per class,
   32 bipolar channels at 1 kHz. Mains notch at 60 Hz.
@@ -297,7 +297,7 @@ limb difference), 6 days over about 4 months.**
   - LDA-TD and LDA-TDAR, both incremental by pooling.
   - **The paper's methods, reimplemented:** incremental RLSC and incremental
     RF-RLSC.
-    - Features: RMS per channel over 200 ms windows, min-max normalised per
+    - Features: RMS per channel over 200 ms windows, min-max normalized per
       day (using that day's update repetitions).
     - RF-RLSC uses Gaussian random Fourier features with M = 500. λ and γ are
       tuned on the same split.
@@ -306,7 +306,7 @@ limb difference), 6 days over about 4 months.**
   least 6 of the 7 subjects. The limb-difference subject is also reported on
   its own.
 
-#### TMR result (2026-11-14, one look): primary win condition NOT met; within-session secondary favours the reservoir
+#### TMR result (2026-11-14, one look): primary win condition NOT met; within-session secondary favors the reservoir
 
 Tuning (test repetitions unseen): within-session T0 reservoir 87.2% vs LDA-TD
 81.5% / LDA-TDAR 82.1%. Post-surgery recalibration T2: 84.1% vs 83.4% / 83.8%.
@@ -363,7 +363,7 @@ Test (repetitions 2 and 5, 11 amputees, 41 classes):
   - The reservoir's slowest units (time constant of about 1 s) still carry
     some trace of that earlier repetition. LDA's 200 ms window cannot.
   - Real use has no such ordering, and in GRABMyo and TMR, where the order was
-    randomised, the gap was 3–5 points, not 17.
+    randomized, the gap was 3–5 points, not 17.
 - **Diagnostic, declared before it ran** (`emg_amputee.py db3s`): segments are
   shuffled as described below. Both families are retuned on repetition 3 under
   that order, because the original settings were chosen on the confounded
@@ -429,7 +429,7 @@ rest it scores 94.1 against 49.3.
   at rest, a real safety property. But commercial controllers gate rest with
   an amplitude threshold, which our LDA lacks, so it is not a fair claim either.
 - **A fair follow-up, not yet run:** give every model a rest-bias offset
-  (one scalar added to the rest score), tuned on repetition 3 to maximise
+  (one scalar added to the rest score), tuned on repetition 3 to maximize
   balanced accuracy, then compare at those matched operating points. Future
   protocols report balanced accuracy alongside overall accuracy.
 - **GRABMyo is unaffected.** Rest is 1 of 17 balanced classes there, and the
@@ -443,7 +443,7 @@ rest it scores 94.1 against 49.3.
   - The threshold is the q-th percentile of that margin over the model's own
     training decisions, with q ∈ {1, 2, …, 99}.
   - It is chosen per subject on the validation split (train repetitions
-    1, 4, 6; validate on 3) to maximise balanced accuracy, then applied with
+    1, 4, 6; validate on 3) to maximize balanced accuracy, then applied with
     the same q after retraining on 1, 3, 4, 6.
 - **Everything else is locked** to the db3s choices (features, ridge or
   shrinkage, vote K).
@@ -562,7 +562,7 @@ Test, mean over days 3–6 (7 subjects):
 #### DELTA follow-up (exploratory; the test days have already been seen once)
 
 **Every choice is made on day 2 (the tuning split).** Days 3–6 are reported
-once, labelled exploratory. Any gain needs confirmation on another dataset.
+once, labeled exploratory. Any gain needs confirmation on another dataset.
 
 **Candidates, declared before running:**
 
@@ -631,7 +631,7 @@ Days 3–6, 7 subjects:
 
 | Model (CAR, chosen on day 2) | Accuracy | Error | P07 | Reservoir vs it |
 |---|---|---|---|---|
-| **Reservoir** (N 2000) | **98.71** | **1.29%** | **96.6** | — |
+| **Reservoir** (N 2000) | **98.71** | **1.29%** | **96.6** | n/a |
 | LDA-TD (window 100 ms, c 0.5) | 97.72 | 2.28% | 93.7 | +0.98, 7/7, p = 0.016, error ratio 0.57 |
 | LDA-TDAR | 97.03 | 2.97% | 92.9 | +1.67, 7/7, p = 0.016, error ratio 0.44 |
 | iRF-RLSC (paper) | 95.27 | 4.73% | 88.6 | +3.44, 7/7, p = 0.016 |
@@ -670,7 +670,7 @@ In the post-TMR stream, repetitions 1–3 come first.
   - leak {0.3, 1}
   - leak_min = leak/30
   - input × {0.5, 1, 2}
-  - its input normalisation (day 1, or the k calibration repetitions)
+  - its input normalization (day 1, or the k calibration repetitions)
   - its full readout and recalibration grid
 
 **Win condition at k = 2.** Reservoir ≥ both LDA baselines + 2 points, better
@@ -695,7 +695,7 @@ Test repetitions 6–8, 6 amputees:
 - **Settings chosen.** The reservoir picked N = 2000 with rescaling from the
   calibration repetitions. LDA picked a 300 ms window and adapt 0.9 every
   time.
-- **Verdict.** Across surgery the result stays a tie, trending towards the
+- **Verdict.** Across surgery the result stays a tie, trending toward the
   reservoir with more calibration.
 - **Plot.** `docs/img/emg-tmr-calib.png`.
 

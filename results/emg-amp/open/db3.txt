@@ -1,0 +1,4 @@
+amputee rejection, db3 (11 subjects, 90 s); movements per subject 29, 19 known
+  code check (ungated accuracy, all classes) minus stored: reservoir +0.00 pts, LDA-TD +0.00 pts  OK
+  held-out movement AUROC: reservoir 0.562  LDA-TD 0.515  diff +0.047, reservoir better 7/11, Wilcoxon p = 0.042 -> MATCH
+  per subject (reservoir / LDA-TD): 1: 0.604/0.565  2: 0.568/0.490  3: 0.701/0.551  4: 0.605/0.512  5: 0.535/0.545  6: 0.499/0.535  7: 0.472/0.483  8: 0.582/0.519  9: 0.568/0.489  10: 0.488/0.494  11: 0.556/0.479

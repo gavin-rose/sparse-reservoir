@@ -1,0 +1,16 @@
+short-demonstration fix (test, exploratory), 8 electrodes, subjects 7-20 (61 s)
+  choice (dev, 16 electrodes, mean new accuracy over t = 1, 2 s): {'esn': ('esn', 'zero', 0.0), 'lda_td': ('lda_td', '-', 0.0)}
+  all variants, new-gesture accuracy % at t = 1 / 2 / 4 s (decisions per new gesture at 1 s):
+    esn     start stream skip 0.00:  19.2 /  58.1 /  78.8  (16)
+    esn     start stream skip 0.25:  19.8 /  58.7 /  79.0  (15)
+    esn     start stream skip 0.50:  23.0 /  60.4 /  79.0  (10)
+    esn     start zero   skip 0.00:  29.2 /  64.2 /  80.9  (16)  <- chosen
+    esn     start zero   skip 0.25:  29.2 /  64.1 /  80.8  (15)
+    esn     start zero   skip 0.50:  28.7 /  63.4 /  79.9  (10)
+    lda_td  start -      skip 0.00:  45.3 /  64.8 /  76.0  (16)  <- chosen
+    lda_td  start -      skip 0.25:  44.6 /  64.5 /  75.8  (15)
+    lda_td  start -      skip 0.50:  37.6 /  60.2 /  74.6  (10)
+  chosen variants, reservoir vs LDA-TD:
+    t=1s new: reservoir  29.2  LDA-TD  45.3  diff -16.1, reservoir better 0/14, p = 0.00012   (base: 83.4 / 77.4)
+    t=2s new: reservoir  64.2  LDA-TD  64.8  diff -0.7, reservoir better 7/14, p = 0.81   (base: 83.0 / 77.1)
+    t=4s new: reservoir  80.9  LDA-TD  76.0  diff +4.9, reservoir better 12/14, p = 0.0012   (base: 82.7 / 76.7)
