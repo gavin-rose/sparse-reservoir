@@ -1,0 +1,6 @@
+nn stage 2 (test), 8 electrodes, subjects 7-20 (706 s)
+  NN-finetune D2c accuracy: NN 74.257  reservoir 82.882  NN - reservoir -8.625, NN better 1/14, p = 0.00024 -> RESERVOIR WINS
+  held-out gesture AUROC: NN 0.772  reservoir 0.849  NN - reservoir -0.077, NN better 1/14, p = 0.00024 -> RESERVOIR WINS
+  free movement AUROC: NN 0.793  reservoir 0.915  NN - reservoir -0.122, NN better 0/14, p = 0.00012 -> RESERVOIR WINS
+  fine-tuning time per recalibration: 1.6 s (laptop CPU, 2 threads)
+  (LDA-TD held-out AUROC 0.752; free 0.808)

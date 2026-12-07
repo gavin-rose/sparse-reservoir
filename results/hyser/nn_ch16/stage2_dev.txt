@@ -1,0 +1,12 @@
+nn stage 2 (dev), 16 electrodes, subjects 1-6 (331 s)
+  finetune lr 0.001 epochs 20 replay False norm day1 K 5: D2c 85.0
+  finetune lr 0.001 epochs 20 replay False norm calib K 5: D2c 85.0
+  finetune lr 0.001 epochs 20 replay False norm calib K 3: D2c 84.5
+  finetune lr 0.001 epochs 20 replay False norm day1 K 3: D2c 84.3
+  finetune lr 0.001 epochs 20 replay False norm calib K 1: D2c 83.7
+  finetune lr 0.001 epochs 20 replay False norm day1 K 1: D2c 83.6
+  NN-finetune D2c accuracy: NN 84.992  reservoir 91.300  NN - reservoir -6.308, NN better 0/6, p = 0.031 -> MATCH
+  held-out gesture AUROC: NN 0.845  reservoir 0.923  NN - reservoir -0.078, NN better 0/6, p = 0.031 -> MATCH
+  free movement AUROC: NN 0.877  reservoir 0.973  NN - reservoir -0.096, NN better 0/6, p = 0.031 -> MATCH
+  fine-tuning time per recalibration: 1.4 s (laptop CPU, 2 threads)
+  (LDA-TD held-out AUROC 0.776; free 0.908)

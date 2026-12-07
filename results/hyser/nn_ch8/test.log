@@ -1,0 +1,19 @@
+  subject 8 done (38 s)
+  subject 9 done (39 s)
+  subject 7 done (39 s)
+  subject 11 done (34 s)
+  subject 10 done (36 s)
+  subject 12 done (37 s)
+  subject 13 done (34 s)
+  subject 14 done (35 s)
+  subject 15 done (36 s)
+  subject 16 done (36 s)
+  subject 17 done (37 s)
+  subject 18 done (37 s)
+  subject 19 done (31 s)
+  subject 20 done (29 s)
+nn test, 8 electrodes, subjects 7-20 (178 s); configuration {'ch': 64, 'rf': '210ms', 'drop': 0.3, 'epochs': 60, 'lr': 0.001, 'wd': 0.0001} (calib, ridge 0.001, ['calib'], K 5); params 139,226, MACs/decision 264k
+  D2c accuracy: NN-frozen 78.7 (seed spread 0.9)  reservoir 82.9  LDA-TD 76.3
+  NN-frozen - reservoir: -4.22 pts, NN better for 1/14, Wilcoxon p = 0.00085
+  NN-frozen - LDA-TD: +2.39 pts, NN better for 10/14, p = 0.049
+  reading: RESERVOIR WINS

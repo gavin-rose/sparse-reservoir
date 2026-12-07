@@ -1,7 +1,7 @@
 # Hyser protocols and results log: gestures, electrode sweep, confirmation, controls, force, onset timing
 
-Verbatim extract from the working log kept during the study. Each protocol section was written
-before the run it describes, and results were appended afterwards. The log was not registered
+Verbatim extract (spelling normalized to US English) from the working log kept during the study. Each protocol section was written
+before the run it describes, and results were appended afterward. The log was not registered
 externally, so its timing cannot be independently verified.
 
 Path names in the log refer to the original working tree:
@@ -36,7 +36,7 @@ calibration repetition comes first. The reservoir structure is **locked from GRA
 (`build/emg/stream-choice.json`: N 1000, leak 0.3, leak_min 0.01, inp 1.0, sr 0.5, inputs scaled
 by sqrt(32/nin)). Incumbents: shrinkage LDA on Hudgins TD and on TD+AR4, plus a ridge readout
 on the inputs alone (`readout_u`). Every family has the same recalibration menu as before (calib
-only, pooled at α, adaptive / bias / prior), normalisation (day 1 or calibration), ridge or γ, and
+only, pooled at α, adaptive / bias / prior), normalization (day 1 or calibration), ridge or γ, and
 vote length (1, 3, 5).
 *One forced change:* the TD zero-crossing threshold was set from the rest class, which Hyser
 doesn't have. It's now set from the **quietest 10% of 200 ms windows per channel** in the
@@ -120,7 +120,7 @@ With the sweep's layouts (16: +5.1, 8: +6.6), six layouts at 8–16 electrodes a
 
 **Question:** does the sparse-electrode, cross-day edge carry over from picking a gesture to
 *proportional control* (continuous finger force), the next thing a prosthesis needs? It's also a
-direct test of the explanation: the standard method summarises windows (amplitude envelope →
+direct test of the explanation: the standard method summarizes windows (amplitude envelope →
 linear regression), but a **Wiener filter on lagged envelopes is included too**, since that baseline
 beat the reservoir in the BCI study.
 
@@ -159,7 +159,7 @@ dev subjects 1–6, test subjects 7–20 (14).
 
 - Every model gets the same causal output smoother (exponential, τ ∈ {0, 100, 250 ms}, tuned),
   the regression counterpart of the gesture pipeline's vote length.
-- Normalisation by day 1 or by calibration statistics is tuned for the *inputs* only. Targets
+- Normalization by day 1 or by calibration statistics is tuned for the *inputs* only. Targets
   stay z-scored by day 1. Force is in physical units, and per-trial R² doesn't depend on the
   target's scale.
 **Force log: run 1 discarded (scorer bug).** Dev R² came out at −12 to −430 for every model. The scorer
@@ -171,7 +171,7 @@ baselines picked the smallest ridge in the grid (1e-3), so the grid was extended
 **all** models and dev was re-run, to be sure the baselines weren't held back by the grid. Test untouched.
 **Force dev (run 3), locked.** D2c: reservoir 0.906, Wiener 0.859 (the comparator), envelope 0.814. The
 baselines again pick the smallest ridge, but going from 1e-3 to 1e-5 changed them by ≤ 0.005, so they're
-effectively unregularised and the grid edge doesn't hold them back.
+effectively unregularized and the grid edge doesn't hold them back.
 
 **Force result (2026-11-21), confirmatory: passes at 16 electrodes (primary) and at 64 (secondary).**
 Test subjects 7–20, locked from dev run 3. Task-finger R²:

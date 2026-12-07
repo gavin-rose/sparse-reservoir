@@ -1,0 +1,15 @@
+grow follow-ups (test, exploratory), 16 electrodes, subjects 7-20 (63 s)
+  1. new-gesture accuracy % by weighting (new / base / all):
+    count t=1s  esn  20.3 /  88.9 /  70.7   lda_td  48.6 /  83.8 /  74.5   new: -28.3 pts, 0/14, p = 0.00012
+    count t=2s  esn  65.1 /  88.6 /  82.2   lda_td  68.8 /  83.6 /  79.6   new: -3.7 pts, 3/14, p = 0.042
+    count t=4s  esn  84.6 /  88.0 /  87.1   lda_td  80.2 /  83.3 /  82.5   new: +4.3 pts, 12/14, p = 0.0012
+    cal   t=1s  esn  32.3 /  88.3 /  73.4   lda_td  49.0 /  83.5 /  74.4   new: -16.7 pts, 0/14, p = 0.00012
+    cal   t=2s  esn  70.3 /  88.0 /  83.2   lda_td  70.0 /  83.5 /  79.8   new: +0.3 pts, 9/14, p = 0.71
+    cal   t=4s  esn  84.6 /  88.0 /  87.1   lda_td  80.2 /  83.3 /  82.5   new: +4.3 pts, 12/14, p = 0.0012
+    full  t=1s  esn  33.1 /  88.2 /  73.5   lda_td  49.0 /  83.4 /  74.3   new: -16.0 pts, 0/14, p = 0.00012
+    full  t=2s  esn  71.2 /  87.9 /  83.4   lda_td  70.3 /  83.4 /  79.9   new: +0.9 pts, 9/14, p = 0.54
+    full  t=4s  esn  85.3 /  87.8 /  87.1   lda_td  80.4 /  83.3 /  82.5   new: +4.9 pts, 12/14, p = 0.00061
+  2. threshold from calibration data only, percentile q of out-of-fold known scores (known accepted / unknown fire / accuracy of accepted known):
+    esn     q10 99/88/89.6  q20* 93/48/92.7  q30 83/22/96.0  q40 73/10/98.0  q50 63/5/99.0  q60 51/2/99.4
+    lda_td  q10 97/88/85.5  q20* 93/72/85.9  q30 86/54/86.4  q40 77/39/87.3  q50 67/27/88.4  q60 55/17/89.7
+    at the dev-chosen q: known accepted 93.0 vs 92.8; unknown fire 48.4 vs 71.9, reservoir lower for 14/14, p = 0.00012

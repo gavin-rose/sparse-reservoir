@@ -176,7 +176,7 @@ def subject_esn(args):
         Zd = stream_states(esn, U, p)
         r = run_esn_stream(Zd, p)
         out[json.dumps(dict(cfg, inputs=v[0], norm=v[1]), sort_keys=True)] = r
-    # S0/S1 may not use calibration statistics: take them from the day-1-normalised run when present
+    # S0/S1 may not use calibration statistics: take them from the day-1-normalized run when present
     for key in list(out):
         c = json.loads(key)
         if c["norm"] == "calib":
@@ -324,7 +324,7 @@ def main():
     print(f"{'model':<10}{'S0 within':>16}{'S1 no recal':>16}{'S2 recal':>16}{'S2 day2':>10}{'S2 day3':>10}")
     for f in ("lda_td", "lda_tdar", "readout_u", "esn"):
         m = {k: np.mean(v, 0) * 100 for k, v in report[f].items()}
-        cell = lambda k: f"{m[k][0]:8.1f} ({m[k][1]:4.1f})" if k in m else f"{'—':>16}"
+        cell = lambda k: f"{m[k][0]:8.1f} ({m[k][1]:4.1f})" if k in m else f"{'n/a':>16}"
         print(f"{f:<10}{cell('S0'):>16}{cell('S1'):>16}{cell('S2'):>16}{m['S2d2'][0]:10.1f}{m['S2d3'][0]:10.1f}")
     print("choices:", json.dumps(choices))
     if mode == "test":

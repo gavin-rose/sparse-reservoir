@@ -9,3 +9,6 @@ __pycache__/
 /paper/*.bbl
 /paper/*.blg
 /paper/*.out
+
+# per-decision distance dumps (regenerate with threshold/*_dump.py; GRABMyo test is ~130 MB)
+results/threshold/dumps/

@@ -1,0 +1,31 @@
+  subject 9 done (60 s)
+  subject 7 done (65 s)
+  subject 8 done (65 s)
+  subject 10 done (65 s)
+  subject 11 done (76 s)
+  subject 12 done (78 s)
+  subject 13 done (72 s)
+  subject 15 done (74 s)
+  subject 14 done (76 s)
+  subject 16 done (60 s)
+  subject 18 done (74 s)
+  subject 17 done (74 s)
+  subject 19 done (53 s)
+  subject 20 done (28 s)
+rejection controls (test), 8 electrodes, subjects 7-20 (318 s)
+  heldout: esn 0.849  readout_u 0.565  static 0.553  lag_rf 0.737  td_rf 0.776  tdlag 0.810  tdlag_rf 0.825  (LDA-TD 0.752)
+    code check: recomputed reservoir - stored +0.0000 -> OK
+    reservoir - readout_u +0.284, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - static    +0.296, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - lag_rf    +0.112, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - td_rf     +0.073, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - tdlag     +0.040, reservoir better 13/14, p = 0.004 -> DYNAMICS MATTER
+    reservoir - tdlag_rf  +0.024, reservoir better 11/14, p = 0.017 -> DYNAMICS MATTER
+  free: esn 0.915  readout_u 0.629  static 0.589  lag_rf 0.794  td_rf 0.819  tdlag 0.873  tdlag_rf 0.876  (LDA-TD 0.808)
+    code check: recomputed reservoir - stored +0.0000 -> OK
+    reservoir - readout_u +0.286, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - static    +0.326, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - lag_rf    +0.121, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - td_rf     +0.096, reservoir better 14/14, p = 0.00012 -> DYNAMICS MATTER
+    reservoir - tdlag     +0.042, reservoir better 12/14, p = 0.0031 -> DYNAMICS MATTER
+    reservoir - tdlag_rf  +0.040, reservoir better 12/14, p = 0.0017 -> DYNAMICS MATTER

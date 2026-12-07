@@ -1,0 +1,21 @@
+esn:
+  R0a              dev MAD 10.7 | test Hyser16: acc  99.4 (MAD  9.4) fire  88.3  GRABMyo: acc  66.2 (MAD 23.8) fire  26.0
+  R0b              dev MAD 14.1 | test Hyser16: acc  93.0 (MAD  4.3) fire  48.4  GRABMyo: acc  50.5 (MAD 39.5) fire  13.8
+  R1               dev MAD  9.2 | test Hyser16: acc  98.4 (MAD  8.4) fire  78.6  GRABMyo: acc  77.1 (MAD 13.0) fire  36.6
+  R2    * k=2.91   dev MAD  8.0 | test Hyser16: acc  97.4 (MAD  7.4) fire  72.6  GRABMyo: acc  72.3 (MAD 18.0) fire  31.9
+  R3      k=2.45   dev MAD  9.8 | test Hyser16: acc  99.3 (MAD  9.3) fire  89.0  GRABMyo: acc  74.5 (MAD 15.7) fire  33.5
+  R4      p=91.8   dev MAD  9.9 | test Hyser16: acc  99.7 (MAD  9.7) fire  92.3  GRABMyo: acc  70.0 (MAD 20.1) fire  29.9
+  R5      p=89.4   dev MAD  9.4 | test Hyser16: acc  98.3 (MAD  8.3) fire  77.3  GRABMyo: acc  76.1 (MAD 14.0) fire  35.2
+  oracle           dev MAD  0.0 | test Hyser16: acc  90.0 (MAD  0.0) fire  35.2  GRABMyo: acc  90.0 (MAD  0.0) fire  56.8
+lda_td:
+  R0a              dev MAD  7.9 | test Hyser16: acc  97.3 (MAD  7.3) fire  88.2  GRABMyo: acc  77.9 (MAD 12.3) fire  60.6
+  R0b              dev MAD 11.7 | test Hyser16: acc  92.8 (MAD  3.0) fire  71.9  GRABMyo: acc  65.6 (MAD 24.4) fire  46.4
+  R1               dev MAD 10.8 | test Hyser16: acc  97.3 (MAD  7.3) fire  87.7  GRABMyo: acc  67.8 (MAD 23.1) fire  50.9
+  R2    * k=2.42   dev MAD  5.1 | test Hyser16: acc  96.7 (MAD  6.7) fire  86.1  GRABMyo: acc  85.0 (MAD  6.8) fire  70.0
+  R3      k=2.63   dev MAD  7.4 | test Hyser16: acc  98.5 (MAD  8.5) fire  92.4  GRABMyo: acc  79.1 (MAD 13.1) fire  63.6
+  R4      p=91.7   dev MAD  7.8 | test Hyser16: acc  98.0 (MAD  8.0) fire  90.7  GRABMyo: acc  80.3 (MAD 10.3) fire  63.7
+  R5      p=94.4   dev MAD  8.7 | test Hyser16: acc  98.7 (MAD  8.7) fire  92.9  GRABMyo: acc  77.7 (MAD 14.5) fire  61.6
+  oracle           dev MAD  0.0 | test Hyser16: acc  90.0 (MAD  0.0) fire  63.3  GRABMyo: acc  90.0 (MAD  0.0) fire  74.2
+reservoir vs LDA-TD at each family's picked rule (test):
+  Hyser16: known accepted 97.4 vs 96.7; unknown fire 72.6 vs 86.1, reservoir lower for 11/14, p = 0.017
+  GRABMyo: known accepted 72.3 vs 85.0; unknown fire 31.9 vs 70.0, reservoir lower for 32/33, p = 7e-10

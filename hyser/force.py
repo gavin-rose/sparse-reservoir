@@ -108,7 +108,7 @@ def r2_task(P, S, k, idx):
 
 
 def ridge_family(S, Z, Y, scens, has_calnorm):
-    """Z[k] (ndec, f) features (already normalised); Y[k] targets. Returns {(scen, lam, recal, tau): R2}"""
+    """Z[k] (ndec, f) features (already normalized); Y[k] targets. Returns {(scen, lam, recal, tau): R2}"""
     res = {}
     for name, trn, cal, (ts, treps) in scens:
         if has_calnorm and not cal:

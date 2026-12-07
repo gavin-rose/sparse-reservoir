@@ -1,0 +1,20 @@
+grow/open dev, 16 electrodes, subjects 1-6 (113 s); incremental == batch, max relative error 3.7e-12
+  gestures available per subject: {1: 33, 2: 33, 3: 33, 4: 33, 5: 33, 6: 31}
+  score choice (from dev, 16 electrodes): {'esn': 'dist', 'lda_td': 'dist'}
+  part 2 (unknown gestures), AUROC / fire rate at 90% known accepted / accuracy of accepted known:
+    esn     known-only acc 92.5  max 0.839/47%/96.3  margin 0.860/45%/96.5  dist* 0.923/23%/96.0
+    lda_td  known-only acc 90.0  max 0.757/62%/93.9  margin 0.755/63%/93.9  dist* 0.776/68%/90.4
+    PRIMARY AUROC reservoir - LDA-TD: +0.147, reservoir better for 6/6, Wilcoxon p = 0.031
+  part 1 (grow on day 2), accuracy % new / base / base before / all, update ms:
+    t=1s esn     new  27.6  base  92.5  before  92.5  all  75.3  upd 19.6 ms  (16 decisions per new gesture)
+    t=1s lda_td  new  52.1  base  89.0  before  89.7  all  79.1  upd 0.4 ms  (16 decisions per new gesture)
+    t=1s new-gesture accuracy reservoir - LDA-TD: -24.5 pts, better for 0/6, Wilcoxon p = 0.031
+    t=2s esn     new  72.8  base  92.2  before  92.5  all  86.9  upd 19.2 ms  (36 decisions per new gesture)
+    t=2s lda_td  new  79.0  base  88.5  before  89.7  all  86.0  upd 0.4 ms  (36 decisions per new gesture)
+    t=2s new-gesture accuracy reservoir - LDA-TD: -6.3 pts, better for 2/6, Wilcoxon p = 0.16
+    t=4s esn     new  89.0  base  91.7  before  92.5  all  91.0  upd 20.1 ms  (76 decisions per new gesture)
+    t=4s lda_td  new  87.8  base  88.1  before  89.7  all  88.0  upd 0.4 ms  (76 decisions per new gesture)
+    t=4s new-gesture accuracy reservoir - LDA-TD: +1.2 pts, better for 4/6, Wilcoxon p = 0.44   <- PRIMARY
+    curve esn     (after each added gesture): 92.2 92.1 92.1 92.0 91.6 91.4 91.3
+    curve lda_td  (after each added gesture): 89.3 89.3 89.4 89.1 88.8 88.4 88.3
+    reference D2c, all 34 trained on day 1: reservoir 91.3  LDA-TD 88.3

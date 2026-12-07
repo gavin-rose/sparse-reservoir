@@ -1,0 +1,20 @@
+  subject 7 done (124 s)
+  subject 9 done (125 s)
+  subject 8 done (125 s)
+  subject 11 done (134 s)
+  subject 12 done (138 s)
+  subject 10 done (139 s)
+  subject 13 done (127 s)
+  subject 14 done (128 s)
+  subject 15 done (128 s)
+  subject 16 done (134 s)
+  subject 17 done (134 s)
+  subject 18 done (134 s)
+  subject 19 done (107 s)
+  subject 20 done (106 s)
+nn stage 2 (test), 16 electrodes, subjects 7-20 (632 s)
+  NN-finetune D2c accuracy: NN 81.482  reservoir 87.727  NN - reservoir -6.245, NN better 0/14, p = 0.00012 -> RESERVOIR WINS
+  held-out gesture AUROC: NN 0.804  reservoir 0.896  NN - reservoir -0.092, NN better 0/14, p = 0.00012 -> RESERVOIR WINS
+  free movement AUROC: NN 0.826  reservoir 0.946  NN - reservoir -0.120, NN better 0/14, p = 0.00012 -> RESERVOIR WINS
+  fine-tuning time per recalibration: 1.4 s (laptop CPU, 2 threads)
+  (LDA-TD held-out AUROC 0.768; free 0.858)

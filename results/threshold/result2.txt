@@ -1,0 +1,37 @@
+esn:
+  score d: test AUROC Hyser16 0.896  GRABMyo 0.789
+    R0a            dev MAD 10.7 | test Hyser16: acc  99.4 (MAD  9.4) fire  88.3  GRABMyo: acc  66.2 (MAD 23.8) fire  26.0
+    R2      2.93   dev MAD  8.0 | test Hyser16: acc  97.5 (MAD  7.5) fire  73.1  GRABMyo: acc  72.5 (MAD 17.7) fire  32.2
+    R4      91.7   dev MAD  9.9 | test Hyser16: acc  99.7 (MAD  9.7) fire  92.2  GRABMyo: acc  69.8 (MAD 20.3) fire  29.7
+    online  1.96   dev MAD  1.5 | test Hyser16: acc  89.3 (MAD  1.9) fire  58.0  GRABMyo: acc  89.2 (MAD  1.8) fire  70.1
+    oracle         dev MAD  0.0 | test Hyser16: acc  90.0 (MAD  0.0) fire  35.2  GRABMyo: acc  90.0 (MAD  0.0) fire  56.8
+  score ratio: test AUROC Hyser16 0.852  GRABMyo 0.768
+    R0a            dev MAD  6.6 | test Hyser16: acc  90.0 (MAD  2.6) fire  54.3  GRABMyo: acc  69.9 (MAD 20.1) fire  31.9
+    R2      4.73   dev MAD  6.6 | test Hyser16: acc  94.5 (MAD  5.9) fire  72.6  GRABMyo: acc  77.1 (MAD 12.9) fire  42.7
+    R4      93.4   dev MAD  5.3 | test Hyser16: acc  93.3 (MAD  3.4) fire  68.1  GRABMyo: acc  77.0 (MAD 13.0) fire  42.6
+    fixed   0.746  dev MAD  3.8 | test Hyser16: acc  88.4 (MAD  2.7) fire  49.4  GRABMyo: acc  88.0 (MAD  3.8) fire  64.3
+    online  2.6    dev MAD  1.8 | test Hyser16: acc  88.6 (MAD  2.3) fire  70.1  GRABMyo: acc  90.4 (MAD  1.9) fire  78.5
+    oracle         dev MAD  0.0 | test Hyser16: acc  90.0 (MAD  0.0) fire  52.6  GRABMyo: acc  90.0 (MAD  0.0) fire  65.3
+lda_td:
+  score d: test AUROC Hyser16 0.768  GRABMyo 0.652
+    R0a            dev MAD  7.9 | test Hyser16: acc  97.3 (MAD  7.3) fire  88.2  GRABMyo: acc  77.9 (MAD 12.3) fire  60.6
+    R2      2.44   dev MAD  5.1 | test Hyser16: acc  96.7 (MAD  6.7) fire  86.2  GRABMyo: acc  85.2 (MAD  6.7) fire  70.2
+    R4      91.7   dev MAD  7.8 | test Hyser16: acc  98.0 (MAD  8.0) fire  90.7  GRABMyo: acc  80.4 (MAD 10.3) fire  63.8
+    online  2.01   dev MAD  2.4 | test Hyser16: acc  93.8 (MAD  3.8) fire  78.1  GRABMyo: acc  89.8 (MAD  2.7) fire  78.7
+    oracle         dev MAD  0.0 | test Hyser16: acc  90.0 (MAD  0.0) fire  63.3  GRABMyo: acc  90.0 (MAD  0.0) fire  74.2
+  score ratio: test AUROC Hyser16 0.782  GRABMyo 0.703
+    R0a            dev MAD  6.0 | test Hyser16: acc  87.8 (MAD  2.4) fire  60.3  GRABMyo: acc  76.4 (MAD 13.6) fire  53.1
+    R2      1.34   dev MAD  6.8 | test Hyser16: acc  83.6 (MAD  8.7) fire  49.8  GRABMyo: acc  90.2 (MAD  6.9) fire  79.7
+    R4      93.7   dev MAD  4.0 | test Hyser16: acc  92.3 (MAD  2.7) fire  73.7  GRABMyo: acc  83.4 (MAD  6.7) fire  64.7
+    fixed   0.962  dev MAD  5.5 | test Hyser16: acc  93.0 (MAD  3.2) fire  77.0  GRABMyo: acc  86.2 (MAD  5.0) fire  70.4
+    online  1.24   dev MAD  4.0 | test Hyser16: acc  87.2 (MAD  3.2) fire  73.8  GRABMyo: acc  92.7 (MAD  3.6) fire  89.3
+    oracle         dev MAD  0.0 | test Hyser16: acc  90.0 (MAD  0.0) fire  66.2  GRABMyo: acc  90.0 (MAD  0.0) fire  75.7
+reservoir vs LDA-TD, same score and rule (test): unknown fire, known accepted
+  d     R2     Hyser16  accepted  97.5 vs  96.7; fire  73.1 vs  86.2, reservoir lower 11/14, p = 0.017
+  d     R2     GRABMyo  accepted  72.5 vs  85.2; fire  32.2 vs  70.2, reservoir lower 32/33, p = 6.5e-07
+  d     online Hyser16  accepted  89.3 vs  93.8; fire  58.0 vs  78.1, reservoir lower 14/14, p = 0.00012
+  d     online GRABMyo  accepted  89.2 vs  89.8; fire  70.1 vs  78.7, reservoir lower 25/33, p = 5.6e-05
+  ratio R2     Hyser16  accepted  94.5 vs  83.6; fire  72.6 vs  49.8, reservoir lower 1/14, p = 0.00024
+  ratio R2     GRABMyo  accepted  77.1 vs  90.2; fire  42.7 vs  79.7, reservoir lower 32/33, p = 4.7e-10
+  ratio online Hyser16  accepted  88.6 vs  87.2; fire  70.1 vs  73.8, reservoir lower 8/14, p = 0.1
+  ratio online GRABMyo  accepted  90.4 vs  92.7; fire  78.5 vs  89.3, reservoir lower 33/33, p = 2.3e-10

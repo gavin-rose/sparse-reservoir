@@ -1,21 +1,25 @@
-# Reservoir computing for sparse-electrode, cross-day myoelectric control
+# Reservoir computing for sparse-electrode, cross-day myoelectric control and rejection of untrained movement
 
 Code, locked settings, per-subject results and protocol logs for the preprint
-*When does reservoir computing help myoelectric control? Gains concentrate in sparse-electrode,
-cross-day gesture decoding* (G. Rose, [preprint link to be added]).
+*When does reservoir computing help myoelectric control? Sparse-electrode, cross-day gesture decoding
+and rejection of untrained movement* (G. Rose, [preprint link to be added]).
 
 A fixed echo state network (1000 leaky tanh units, ridge readout, closed-form pooled recalibration)
 is compared with linear discriminant analysis on Hudgins time-domain features, the clinical
 standard, on five public EMG datasets. With 8 to 16 electrodes on a new day, the reservoir is about 5 to 7
 points more accurate than LDA (Hyser, 6 electrode layouts, 13 to 14 of 14 test subjects each), and
-five control models indicate the gain depends on its recurrent dynamics.
+five control models indicate the gain depends on its recurrent dynamics. The same model adds a gesture from one
+4 s hold without stored data, and separates movement it was never trained on from trained gestures much better
+than LDA (Hyser, and GRABMyo in a test fixed in advance: 33 of 33 subjects).
 
 ## Layout
 
 | Folder | Contents |
 |---|---|
-| `scripts/` | EMG pipeline: data loaders, causal filtering, continuous streams, LDA-TD / LDA-TDAR, the reservoir, recalibration, tuning and test modes (GRABMyo, DB3, TMR, DELTA) |
-| `hyser/` | Hyser gestures (`run.py`), finger force (`force.py`) and the onset-timing test (`onset.py`); they reuse `scripts/emg_amputee.py` |
+| `scripts/` | EMG pipeline: data loaders, causal filtering, continuous streams, LDA-TD / LDA-TDAR, the reservoir, recalibration, tuning and test modes (GRABMyo, DB3, TMR, DELTA), and rejection in amputees (`amp_open.py`) |
+| `hyser/` | Hyser gestures (`run.py`), finger force (`force.py`), the onset-timing test (`onset.py`), adding gestures and rejection (`grow.py`, `grow2.py`, `grow3.py`), free movement (`free.py`), rejection controls (`ctrlrej.py`), reservoir size (`small.py`) and the trained-network baseline (`nn.py`, `nn2.py`, PyTorch); they reuse `scripts/emg_amputee.py` |
+| `grabmyo/` | Rejection of held-out gestures on GRABMyo (`open.py`) |
+| `threshold/` | Rejection thresholds a device can set itself: distance dumps and analyses |
 | `results/` | Locked settings (`*choice*.json`, `locked.json`), per-subject test results (`*test*.json`) and run logs, exactly as produced |
 | `protocols/` | The working log: each protocol was written before its run and results were appended after (verbatim extract) |
 | `paper/` | LaTeX source, bibliography and the figure script |
@@ -23,7 +27,7 @@ five control models indicate the gain depends on its recurrent dynamics.
 
 ## Setup
 
-Python 3.10+ with `numpy`, `scipy`, `h5py` and `matplotlib` (`requirements.txt`). With
+Python 3.10+ with `numpy`, `scipy`, `h5py` and `matplotlib` (`requirements.txt`; `torch` only for the trained-network baseline). With
 [uv](https://docs.astral.sh/uv/), no install is needed; prefix commands with
 `uvx --with numpy --with scipy --with h5py --with matplotlib`. Run everything from the repository root.
 
@@ -50,6 +54,16 @@ overwrites them.
 | Fig. 2, controls | `CTRL=1 CH=16 python hyser/run.py dev`, then `test` (and `CH=8`); `CTRL=2` for the lagged-TD controls | `results/hyser/out_ch{16,8}_ctrl{,2}/` |
 | Fig. 3, finger force | `CH=16 python hyser/force.py dev`, then `test`; `CH=64` likewise; `CTRL=1 CH=16` for the controls | `results/hyser/force_ch*/` |
 | Onset-timing test (Discussion) | `CH=16 python hyser/onset.py` (and `CH=8`, `CH=64`) | `results/hyser/out*/onset.json` |
+| Table 6 and rejection on Hyser (held-out gestures) | `CH=16 python hyser/grow.py dev` (chooses the score), then `test`; `CH=8`, `CH=64` `test` | `results/hyser/grow_ch{16,8,64}/` |
+| Added-gesture reweighting (exploratory) | `CH=16 python hyser/grow2.py dev`, then `test` (and `CH=8`, `CH=64`) | `results/hyser/grow_ch*/followup_*` |
+| Fig. 4, rejection on GRABMyo (fixed in advance) | `python grabmyo/open.py test` (`dev` = code check) | `results/grabmyo/open/` |
+| Table 8, thresholds (exploratory) | `CH=16 python threshold/hyser_dump.py dev` and `test`; `python threshold/grabmyo_dump.py dev` and `test`; then `python threshold/analyze.py` and `python threshold/analyze2.py` | `results/threshold/result*.{txt,json}` |
+| Table 4, trained-network baseline | `CH=16 python hyser/nn.py dev` (chooses the network), then `CH=16` and `CH=8` `python hyser/nn.py test`; `CH=16 python hyser/nn2.py dev` (chooses fine-tuning), then `test` at 16 and 8 | `results/hyser/nn_ch{16,8}/` |
+| Free finger movement | `CH=16 python hyser/free.py test` (and `CH=8`, `CH=64`; `dev` = code check); needs `results/threshold/result2.json` | `results/hyser/free_ch{16,8,64}/` |
+| Short-hold fix: zero-state teaching (exploratory) | `CH=16 python hyser/grow3.py dev` (chooses the variants), then `test` (and `CH=8`, `CH=64`) | `results/hyser/grow_ch*/shortdemo_*` |
+| Table 7, rejection controls | `CH=16 python hyser/ctrlrej.py test` (and `CH=8`; `dev` = code check) | `results/hyser/ctrlrej_ch{16,8}/` |
+| Rejection in amputees | `python scripts/amp_open.py db3` and `tmr` | `results/emg-amp/open/` |
+| Table 5, reservoir size | `CH=16 python hyser/small.py dev` (chooses the ridge per size), then `test` (and `CH=8`) | `results/hyser/small_ch{16,8}/` |
 | Figures | `python paper/make_figs.py` | `paper/figs/*.pdf` |
 | PDF | `cd paper && tectonic main.tex` (or `latexmk -pdf main.tex`) | `paper/main.pdf` |
 
@@ -64,13 +78,14 @@ minutes per layout on a laptop. The GRABMyo reservoir test takes about 10 minute
 - The logs were not registered externally, so the claim that each protocol preceded its test run
   rests on the author's record.
 
-## Data licences and citations
+## Data licenses and citations
 
 GRABMyo (Pradhan, He & Jiang 2022, PhysioNet), Ninapro DB3 (Atzori et al. 2014), TMR (Simon et al.
 2023; Kuiken & Hargrove, openICPSR 184165), DELTA (Di Domenico et al. 2024; Zenodo 10801000,
 CC BY 4.0), Hyser (Jiang et al. 2021, PhysioNet, ODC-By 1.0). Full references are in
 `paper/refs.bib`. Each dataset's own terms apply.
 
-## Licence
+## License
 
-To be decided.
+Code and documentation: Apache License 2.0 (`LICENSE`), copyright 2026 Gavin Rose. The datasets are not
+redistributed and keep their own licenses (above).

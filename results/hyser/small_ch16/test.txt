@@ -1,0 +1,35 @@
+small reservoirs (test), 16 electrodes, subjects 7-20 (342 s)
+  code check (N 1000, seed 42, locked ridge) minus stored: acc +0.0000  heldout +0.0000  free +0.0000  OK
+  N  100 (ridge 0.01): acc  80.9  heldout 0.874  free 0.938   | G 35 KB, readout 18 KB, 0.4 MMAC/s, solve 0.2 ms
+      acc     vs LDA-TD -1.750, better 3/14, p = 0.071 -> MATCH
+      acc     vs N1000  -6.733, better 0/14, p = 0.00012 -> WORSE
+      heldout vs LDA-TD +0.106, better 14/14, p = 0.00012 -> BETTER
+      heldout vs N1000  -0.021, better 1/14, p = 0.0023 -> WORSE
+      free    vs LDA-TD +0.080, better 14/14, p = 0.00012 -> BETTER
+      free    vs N1000  -0.007, better 8/14, p = 0.5 -> MATCH
+  N  200 (ridge 0.01): acc  84.3  heldout 0.888  free 0.946   | G 106 KB, readout 31 KB, 1.0 MMAC/s, solve 0.2 ms
+      acc     vs LDA-TD +1.664, better 10/14, p = 0.078 -> MATCH
+      acc     vs N1000  -3.320, better 0/14, p = 0.00012 -> WORSE
+      heldout vs LDA-TD +0.120, better 14/14, p = 0.00012 -> BETTER
+      heldout vs N1000  -0.007, better 5/14, p = 0.068 -> MATCH
+      free    vs LDA-TD +0.088, better 14/14, p = 0.00012 -> BETTER
+      free    vs N1000  -0.000, better 7/14, p = 0.86 -> MATCH
+  N  300 (ridge 0.1): acc  84.8  heldout 0.893  free 0.949   | G 217 KB, readout 44 KB, 1.9 MMAC/s, solve 0.5 ms
+      acc     vs LDA-TD +2.130, better 10/14, p = 0.035 -> BETTER
+      acc     vs N1000  -2.854, better 0/14, p = 0.00012 -> WORSE
+      heldout vs LDA-TD +0.124, better 14/14, p = 0.00012 -> BETTER
+      heldout vs N1000  -0.003, better 8/14, p = 0.81 -> MATCH
+      free    vs LDA-TD +0.091, better 14/14, p = 0.00012 -> BETTER
+      free    vs N1000  +0.003, better 10/14, p = 0.22 -> MATCH
+  N  500 (ridge 0.1): acc  86.5  heldout 0.896  free 0.949   | G 556 KB, readout 71 KB, 4.1 MMAC/s, solve 1.2 ms
+      acc     vs LDA-TD +3.831, better 13/14, p = 0.00085 -> BETTER
+      acc     vs N1000  -1.152, better 0/14, p = 0.00012 -> MATCH
+      heldout vs LDA-TD +0.128, better 14/14, p = 0.00012 -> BETTER
+      heldout vs N1000  +0.001, better 8/14, p = 0.71 -> MATCH
+      free    vs LDA-TD +0.091, better 14/14, p = 0.00012 -> BETTER
+      free    vs N1000  +0.003, better 11/14, p = 0.004 -> MATCH
+  N 1000 (ridge 0.1): acc  87.6  heldout 0.895  free 0.946   | G 2086 KB, readout 137 KB, 13.2 MMAC/s, solve 6.1 ms
+      acc     vs LDA-TD +4.983, better 14/14, p = 0.00012 -> BETTER
+      heldout vs LDA-TD +0.127, better 14/14, p = 0.00012 -> BETTER
+      free    vs LDA-TD +0.088, better 14/14, p = 0.00012 -> BETTER
+  (LDA-TD: acc 82.7  heldout 0.768  free 0.858)

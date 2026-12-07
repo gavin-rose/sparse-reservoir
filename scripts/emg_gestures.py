@@ -356,7 +356,7 @@ ESN_VARIANTS = [(k, nm) for k in ("mav", "mavwl") for nm in ("day1", "calib")]
 
 
 def subject_esn(args):
-    """ESN part; S0/S1 always use day-1 normalisation, S2 may use calibration normalisation"""
+    """ESN part; S0/S1 always use day-1 normalization, S2 may use calibration normalization"""
     p, mode, choice = args
     X = load_subject(p)
     grid = ESN_GRID + [ABLATION] if mode == "tune" else [choice["esn"]["cfg"], ABLATION]
@@ -381,7 +381,7 @@ def subject_esn(args):
             if nm == "calib":   # only S2 may use calibration statistics
                 r = {key: v for key, v in r.items() if key[0].startswith("S2")}
             out[json.dumps(dict(cfg, inputs=k, norm=nm), sort_keys=True)] = r
-    # merge: S0/S1 rows from the day-1-normalised run of the same config and inputs
+    # merge: S0/S1 rows from the day-1-normalized run of the same config and inputs
     for key in list(out):
         c = json.loads(key)
         if c["norm"] == "calib":
