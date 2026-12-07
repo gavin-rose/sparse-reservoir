@@ -2,7 +2,7 @@
 
 Code, locked settings, per-subject results and protocol logs for the preprint
 *When does reservoir computing help myoelectric control? Sparse-electrode, cross-day gesture decoding
-and rejection of untrained movement* (G. Rose, [preprint link to be added]).
+and rejection of untrained movement* (G. Rose, Zenodo, [doi:10.5281/zenodo.24958043](https://doi.org/10.5281/zenodo.24958043)).
 
 A fixed echo state network (1000 leaky tanh units, ridge readout, closed-form pooled recalibration)
 is compared with linear discriminant analysis on Hudgins time-domain features, the clinical
