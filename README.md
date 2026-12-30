@@ -89,3 +89,6 @@ CC BY 4.0), Hyser (Jiang et al. 2021, PhysioNet, ODC-By 1.0). Full references ar
 
 Code and documentation: Apache License 2.0 (`LICENSE`), copyright 2026 Gavin Rose. The datasets are not
 redistributed and keep their own licenses (above).
+
+## AI assistance
+Claude (Anthropic) helped write the documentation for this project.
